@@ -1,0 +1,230 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 98%;
+    --foreground: 0 0% 18%;
+
+    --card: 40 33% 98%;
+    --card-foreground: 0 0% 18%;
+
+    --popover: 40 33% 98%;
+    --popover-foreground: 0 0% 18%;
+
+    --primary: 0 75% 21%;
+    --primary-foreground: 40 33% 98%;
+
+    --secondary: 40 33% 93%;
+    --secondary-foreground: 0 0% 18%;
+
+    --muted: 40 20% 92%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 40 45% 56%;
+    --accent-foreground: 0 0% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 40 30% 88%;
+    --input: 40 30% 88%;
+    --ring: 0 75% 21%;
+
+    --radius: 0.5rem;
+
+    --gold: 40 45% 56%;
+    --gold-light: 40 50% 75%;
+    --cream: 40 33% 98%;
+    --cream-dark: 40 25% 93%;
+    --maroon: 0 75% 21%;
+    --maroon-light: 0 50% 35%;
+    --charcoal: 0 0% 18%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    background: linear-gradient(135deg, hsl(var(--gold)) 0%, hsl(var(--gold-light)) 50%, hsl(var(--gold)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-gold {
+    border-color: hsl(var(--gold));
+  }
+
+  .bg-maroon-gradient {
+    background: linear-gradient(135deg, hsl(var(--maroon)) 0%, hsl(var(--maroon-light)) 100%);
+  }
+
+  .shadow-premium {
+    box-shadow: 0 10px 40px -10px hsl(var(--maroon) / 0.15);
+  }
+
+  .gold-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, hsl(var(--gold)) 50%, transparent 100%);
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--cream));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--gold));
+  border-radius: 4px;
+}
+
+/* ===== Cooking Loader ===== */
+@keyframes bubble {
+  0% { transform: scale(0); opacity: 0; }
+  25% { transform: scale(0.5) translateY(1px); opacity: 0.5; }
+  50% { transform: scale(1) translateY(-20px); opacity: 1; }
+  75% { transform: scale(1) translateY(-30px); opacity: 1; }
+  100% { transform: scale(1) translateY(-60px); opacity: 0; }
+}
+
+@keyframes stove {
+  0% { transform: translateY(1px); }
+  10% { transform: translateY(-10%) rotate(5deg); }
+  20% { transform: translateY(10%) rotate(-10deg); }
+  40% { transform: translateY(-40%); }
+  95% { transform: rotate(5deg); }
+  100% { transform: translateY(1px) rotate(0deg); }
+}
+
+@keyframes stove-handle {
+  0% { transform: translateY(1px); }
+  10% { transform: translateY(-10%) rotate(25deg); }
+  20% { transform: translateY(10%) rotate(-10deg); }
+  40% { transform: translateY(-40%) rotate(10deg); }
+  100% { transform: translateY(1px); }
+}
+
+@keyframes food-2 {
+  0% { transform: translate(0); }
+  10% { transform: translate(55px, -1px); }
+  20% { transform: translate(63px, -5px) rotate(0deg); }
+  28% { transform: translate(70px, -50px); }
+  35% { transform: translate(68px, -55px) rotate(180deg); }
+  40% { transform: translate(60px, -60px); }
+  45% { transform: translate(52px, -65px) rotate(360deg); }
+  50% { transform: translate(42px, -69px); }
+  55% { transform: translate(31px, -67px); }
+  60% { transform: translate(22px, -64px) rotate(-180deg); }
+  65% { transform: translate(15px, -60px); }
+  70% { transform: translate(6px, -54px); }
+  75% { transform: translate(-1px, -47px) rotate(-90deg); }
+  80% { transform: translate(-7px, -36px); }
+  85% { transform: translate(-9px, -24px) rotate(0deg); }
+  90% { transform: translate(-7px, -8px) rotate(90deg); }
+  100% { transform: translate(0, 0); }
+}
+
+.spinner-container {
+  width: 200px;
+  height: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.spinner {
+  position: relative;
+}
+
+.stove {
+  position: relative;
+}
+
+.stove--handle {
+  display: block;
+  width: 80px;
+  height: 8px;
+  position: absolute;
+  left: -74px;
+  bottom: -65px;
+  background-color: transparent;
+  border-top: 5px solid hsl(var(--maroon));
+  border-left: 3px solid transparent;
+  border-radius: 100%;
+  transform: rotate(15deg);
+  transform-origin: right;
+  animation: stove-handle 1500ms 250ms infinite;
+}
+
+.stove--base {
+  width: 100px;
+  height: 23px;
+  background-color: hsl(var(--maroon));
+  border-radius: 0 0 40px 40px;
+  position: absolute;
+  top: 50px;
+  transform-origin: left;
+  animation: stove 1500ms 250ms infinite;
+}
+
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(173deg, hsl(var(--gold-light)) 0%, hsl(var(--gold)) 50%, hsl(var(--maroon-light)) 100%);
+  opacity: 1;
+  animation: bubble 2000ms infinite ease-in;
+}
+
+.bubble--1 { top: 32px; left: -25px; width: 15px; height: 15px; animation-delay: 166ms; }
+.bubble--2 { top: 30px; left: 10px; width: 8px; height: 8px; animation-delay: 333ms; }
+.bubble--3 { top: 3px; left: 2px; width: 10px; height: 10px; animation-delay: 666ms; }
+.bubble--4 { top: -15px; right: 8px; width: 8px; height: 8px; animation-delay: 500ms; }
+.bubble--5 { top: 5px; left: -41px; width: 10px; height: 10px; animation-delay: 833ms; }
+.bubble--6 { top: 55px; left: -43px; width: 8px; height: 8px; animation-delay: 1000ms; }
+
+.aliment {
+  left: 13px;
+  bottom: -64px;
+  width: 10px;
+  height: 10px;
+  position: absolute;
+  animation: food-2 1500ms infinite ease-in;
+}
+
+.aliment--1 { background-color: hsl(var(--maroon)); animation-delay: 250ms; }
+.aliment--2 { background-color: hsl(var(--gold)); animation-delay: 500ms; }
+.aliment--3 { background-color: hsl(var(--maroon-light)); animation-delay: 750ms; }
