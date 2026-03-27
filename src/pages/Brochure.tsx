@@ -4,7 +4,7 @@ import {
   Scissors, Flame, UtensilsCrossed, Mail, MapPin,
   ArrowRight, Package, Leaf, Zap, Globe, Users, TrendingUp
 } from "lucide-react";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/granmaas-logo.png";
 import CertificationMarquee from "@/components/CertificationMarquee";
 import ImagePlaceholder from "@/components/ImagePlaceholder";
 
@@ -16,31 +16,50 @@ const fadeInUp = {
 };
 
 const products = [
-  { name: "Chicken Biriyani Sauce", category: "Biriyani", tag: "Bestseller" },
-  { name: "Mutton Biriyani Paste", category: "Biriyani", tag: "Spicy" },
-  { name: "Vegetable Biriyani Mix", category: "Biriyani", tag: "Mild" },
-  { name: "Egg Biriyani Masala", category: "Biriyani", tag: "Mild" },
-  { name: "Chicken Kulambu", category: "Kulambu", tag: "Spicy" },
-  { name: "Fish Kulambu", category: "Kulambu", tag: "Spicy" },
-  { name: "Sambar Paste", category: "Kulambu", tag: "Mild" },
-  { name: "Rasam Concentrate", category: "Kulambu", tag: "Mild" },
-  { name: "Tandoori Chicken Marinade", category: "Tandoori & Kebab", tag: "Bestseller" },
-  { name: "Seekh Kebab Spice Mix", category: "Tandoori & Kebab", tag: "Spicy" },
-  { name: "Tikka Masala Paste", category: "Tandoori & Kebab", tag: "Mild" },
-  { name: "Butter Chicken Gravy", category: "Master Gravy", tag: "Bestseller" },
-  { name: "Kadai Gravy Base", category: "Master Gravy", tag: "Mild" },
-  { name: "Master All-Purpose Gravy", category: "Master Gravy", tag: "Bestseller" },
-  { name: "Chilli Chicken Sauce", category: "Indo-Chinese", tag: "Spicy" },
-  { name: "Schezwan Sauce", category: "Indo-Chinese", tag: "Spicy" },
-  { name: "Manchurian Gravy", category: "Indo-Chinese", tag: "Mild" },
+  { name: "Wedding Biriyani", category: "Biriyani", tag: "Bestseller" },
+  { name: "Dindugal Biriyani", category: "Biriyani", tag: "Spicy" },
+  { name: "Kongu Biriyani", category: "Biriyani", tag: "Mild" },
+  { name: "Dhonna Biriyani", category: "Biriyani", tag: "Bestseller" },
+  { name: "Nellore Biriyani", category: "Biriyani", tag: "Spicy" },
+  { name: "Hyderabad Biriyani", category: "Biriyani", tag: "Bestseller" },
+  { name: "Vatha Kulambu", category: "Kulambu", tag: "Spicy" },
+  { name: "Kara Kulambu", category: "Kulambu", tag: "Spicy" },
+  { name: "Meen Kulambu", category: "Kulambu", tag: "Spicy" },
+  { name: "Lemon Rice Mix", category: "Variety Mix", tag: "Mild" },
+  { name: "Puliyodharai Mix", category: "Variety Mix", tag: "Mild" },
+  { name: "Tomato Rice Mix", category: "Variety Mix", tag: "Mild" },
+  { name: "Curry Leaves Mix", category: "Variety Mix", tag: "Mild" },
+  { name: "65 Paste", category: "Paste", tag: "Spicy" },
+  { name: "Sambar Paste", category: "Paste", tag: "Mild" },
+  { name: "Fish Fry Paste", category: "Paste", tag: "Spicy" },
+  { name: "Tangari Kebab", category: "Tandoori & Kebab", tag: "Spicy" },
+  { name: "Badam Kebab", category: "Tandoori & Kebab", tag: "Mild" },
+  { name: "Hariyali Kebab", category: "Tandoori & Kebab", tag: "Mild" },
+  { name: "Chicken Kebab", category: "Tandoori & Kebab", tag: "Bestseller" },
+  { name: "Tandoori Chicken Paste", category: "Tandoori & Kebab", tag: "Bestseller" },
+  { name: "Chettinadu Gravy", category: "Gravies", tag: "Spicy" },
+  { name: "South Indian Gravy", category: "Gravies", tag: "Bestseller" },
+  { name: "Pepper Gravy", category: "Gravies", tag: "Spicy" },
+  { name: "Makkhani Gravy", category: "Gravies", tag: "Bestseller" },
+  { name: "Base Gravy", category: "Gravies", tag: "Mild" },
+  { name: "Kadai Gravy", category: "Gravies", tag: "Mild" },
+  { name: "Green Gravy", category: "Gravies", tag: "Mild" },
+  { name: "Vindaloo Gravy", category: "Gravies", tag: "Spicy" },
+  { name: "Immunity Gravy", category: "Gravies", tag: "Mild" },
+  { name: "Schezwann Sauce", category: "Chinese Sauce", tag: "Spicy" },
+  { name: "Manchurian Sauce", category: "Chinese Sauce", tag: "Mild" },
+  { name: "Chilli Chicken Sauce", category: "Chinese Sauce", tag: "Spicy" },
+  { name: "Hot Garlic Sauce", category: "Chinese Sauce", tag: "Spicy" },
 ];
 
 const categoryGroups = [
   "Biriyani",
   "Kulambu",
+  "Variety Mix",
+  "Paste",
   "Tandoori & Kebab",
-  "Master Gravy",
-  "Indo-Chinese",
+  "Gravies",
+  "Chinese Sauce",
 ];
 
 const Brochure = () => {
@@ -55,9 +74,9 @@ const Brochure = () => {
           transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
         />
         <motion.div {...fadeInUp} className="relative z-10 text-center px-4">
-          <img src={logo} alt="Aaroor Granmaas" className="w-36 md:w-48 mx-auto mb-8 drop-shadow-2xl" />
+          <img src={logo} alt="Granmaas" className="w-36 md:w-48 mx-auto mb-8 drop-shadow-2xl" />
           <h1 className="font-display text-4xl md:text-6xl font-bold text-primary-foreground mb-4">
-            Aaroor Granmaas
+            Granmaas
           </h1>
           <div className="gold-divider w-32 mx-auto mb-4" />
           <p className="text-gold text-xl md:text-2xl font-display italic">
@@ -77,11 +96,11 @@ const Brochure = () => {
             </h2>
             <div className="gold-divider w-24 mx-auto mb-6" />
             <p className="text-muted-foreground leading-relaxed">
-              Aaroor Granmaas brings you time-honoured Indian recipes bottled into premium cooking sauces. 
+              Granmaas brings you time-honoured Indian recipes bottled into premium cooking sauces. 
               Born from generations of authentic spice craft, our products deliver restaurant-quality flavour 
               with a simple 3-step process — making professional Indian cooking accessible to everyone.
             </p>
-            <p className="text-xs text-muted-foreground/60 mt-4">A unit of The Culinarian Hospitality</p>
+            <p className="text-xs text-muted-foreground/60 mt-4">Granmaas is a brand of The Culinarian Hospitality</p>
           </motion.div>
         </div>
       </section>
@@ -121,7 +140,7 @@ const Brochure = () => {
             <p className="text-gold font-medium tracking-[0.3em] uppercase text-sm mb-3">Product Range</p>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-primary">Our Complete Catalogue</h2>
             <p className="text-muted-foreground text-sm mt-3 max-w-xl mx-auto">
-              Premium ready-to-cook sauces across 5 categories — each crafted with authentic spice blends.
+              Premium ready-to-cook sauces across 7 categories — each crafted with authentic spice blends.
             </p>
           </motion.div>
 
@@ -165,7 +184,7 @@ const Brochure = () => {
       <section className="py-16 bg-secondary">
         <div className="container mx-auto px-4">
           <motion.div {...fadeInUp} className="text-center mb-10">
-            <p className="text-gold font-medium tracking-[0.3em] uppercase text-sm mb-3">Why Aaroor Granmaas</p>
+            <p className="text-gold font-medium tracking-[0.3em] uppercase text-sm mb-3">Why Granmaas</p>
             <h2 className="font-display text-2xl md:text-3xl font-bold text-primary">Product Highlights</h2>
           </motion.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">

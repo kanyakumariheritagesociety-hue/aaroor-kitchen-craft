@@ -5,31 +5,56 @@ import ImagePlaceholder from "@/components/ImagePlaceholder";
 
 const categories = [
   { id: "all", label: "All Products" },
-  { id: "biriyani", label: "Biriyani Collection" },
-  { id: "kulambu", label: "Kulambu & Traditional" },
+  { id: "biriyani", label: "Biriyani" },
+  { id: "kulambu", label: "Kulambu" },
+  { id: "variety", label: "Variety Mix" },
+  { id: "paste", label: "Paste" },
   { id: "tandoori", label: "Tandoori & Kebab" },
-  { id: "gravy", label: "Master Gravy" },
-  { id: "chinese", label: "Indo-Chinese" },
+  { id: "gravy", label: "Gravies" },
+  { id: "chinese", label: "Chinese Sauce" },
 ];
 
 const products = [
-  { name: "Chicken Biriyani Sauce", desc: "Classic Malabar-style biriyani base", tag: "Bestseller", tagColor: "bg-primary", category: "biriyani" },
-  { name: "Mutton Biriyani Paste", desc: "Rich & aromatic mutton biriyani blend", tag: "Spicy", tagColor: "bg-maroon-light", category: "biriyani" },
-  { name: "Vegetable Biriyani Mix", desc: "Fragrant spice mix for veg biriyani", tag: "Mild", tagColor: "bg-gold", category: "biriyani" },
-  { name: "Egg Biriyani Masala", desc: "Perfect egg biriyani every time", tag: "Mild", tagColor: "bg-gold", category: "biriyani" },
-  { name: "Chicken Kulambu", desc: "Traditional Kerala-style chicken curry", tag: "Spicy", tagColor: "bg-maroon-light", category: "kulambu" },
-  { name: "Fish Kulambu", desc: "Tangy tamarind fish curry base", tag: "Spicy", tagColor: "bg-maroon-light", category: "kulambu" },
-  { name: "Sambar Paste", desc: "Authentic South Indian sambar mix", tag: "Mild", tagColor: "bg-gold", category: "kulambu" },
-  { name: "Rasam Concentrate", desc: "Instant rasam with temple-town flavour", tag: "Mild", tagColor: "bg-gold", category: "kulambu" },
-  { name: "Tandoori Chicken Marinade", desc: "Smoky clay-oven flavour at home", tag: "Bestseller", tagColor: "bg-primary", category: "tandoori" },
-  { name: "Seekh Kebab Spice Mix", desc: "Juicy kebabs with authentic spice", tag: "Spicy", tagColor: "bg-maroon-light", category: "tandoori" },
-  { name: "Tikka Masala Paste", desc: "Creamy tikka masala in minutes", tag: "Mild", tagColor: "bg-gold", category: "tandoori" },
-  { name: "Butter Chicken Gravy", desc: "Silky, rich buttery gravy base", tag: "Bestseller", tagColor: "bg-primary", category: "gravy" },
-  { name: "Kadai Gravy Base", desc: "Smoky bell pepper & onion gravy", tag: "Mild", tagColor: "bg-gold", category: "gravy" },
-  { name: "Master All-Purpose Gravy", desc: "Versatile base for any Indian curry", tag: "Bestseller", tagColor: "bg-primary", category: "gravy" },
+  { name: "Wedding Biriyani", desc: "Grand wedding-style biriyani sauce", tag: "Bestseller", tagColor: "bg-primary", category: "biriyani" },
+  { name: "Dindugal Biriyani", desc: "Famous Dindugal-style biriyani blend", tag: "Spicy", tagColor: "bg-maroon-light", category: "biriyani" },
+  { name: "Kongu Biriyani", desc: "Kongu region traditional biriyani base", tag: "Mild", tagColor: "bg-gold", category: "biriyani" },
+  { name: "Dhonna Biriyani", desc: "Authentic dhonna-style biriyani sauce", tag: "Bestseller", tagColor: "bg-primary", category: "biriyani" },
+  { name: "Nellore Biriyani", desc: "Andhra Nellore-style spicy biriyani", tag: "Spicy", tagColor: "bg-maroon-light", category: "biriyani" },
+  { name: "Hyderabad Biriyani", desc: "Royal Hyderabadi dum biriyani base", tag: "Bestseller", tagColor: "bg-primary", category: "biriyani" },
+
+  { name: "Vatha Kulambu", desc: "Tangy tamarind-based traditional kulambu", tag: "Spicy", tagColor: "bg-maroon-light", category: "kulambu" },
+  { name: "Kara Kulambu", desc: "Rich & spicy South Indian kara kulambu", tag: "Spicy", tagColor: "bg-maroon-light", category: "kulambu" },
+  { name: "Meen Kulambu", desc: "Authentic fish curry kulambu base", tag: "Spicy", tagColor: "bg-maroon-light", category: "kulambu" },
+
+  { name: "Lemon Rice Mix", desc: "Instant lemon rice seasoning mix", tag: "Mild", tagColor: "bg-gold", category: "variety" },
+  { name: "Puliyodharai Mix", desc: "Temple-style tamarind rice mix", tag: "Mild", tagColor: "bg-gold", category: "variety" },
+  { name: "Tomato Rice Mix", desc: "Tangy tomato rice ready mix", tag: "Mild", tagColor: "bg-gold", category: "variety" },
+  { name: "Curry Leaves Mix", desc: "Fragrant curry leaves rice mix", tag: "Mild", tagColor: "bg-gold", category: "variety" },
+
+  { name: "65 Paste", desc: "Crispy 65-style fry paste", tag: "Spicy", tagColor: "bg-maroon-light", category: "paste" },
+  { name: "Sambar Paste", desc: "Authentic South Indian sambar paste", tag: "Mild", tagColor: "bg-gold", category: "paste" },
+  { name: "Fish Fry Paste", desc: "Crispy fish fry masala paste", tag: "Spicy", tagColor: "bg-maroon-light", category: "paste" },
+
+  { name: "Tangari Kebab", desc: "Smoky tangari-style kebab marinade", tag: "Spicy", tagColor: "bg-maroon-light", category: "tandoori" },
+  { name: "Badam Kebab", desc: "Rich almond-infused kebab paste", tag: "Mild", tagColor: "bg-gold", category: "tandoori" },
+  { name: "Hariyali Kebab", desc: "Minty green hariyali kebab marinade", tag: "Mild", tagColor: "bg-gold", category: "tandoori" },
+  { name: "Chicken Kebab", desc: "Classic chicken kebab spice blend", tag: "Bestseller", tagColor: "bg-primary", category: "tandoori" },
+  { name: "Tandoori Chicken Paste", desc: "Smoky clay-oven tandoori marinade", tag: "Bestseller", tagColor: "bg-primary", category: "tandoori" },
+
+  { name: "Chettinadu Gravy", desc: "Fiery Chettinad-style masala gravy", tag: "Spicy", tagColor: "bg-maroon-light", category: "gravy" },
+  { name: "South Indian Gravy", desc: "Traditional South Indian curry base", tag: "Bestseller", tagColor: "bg-primary", category: "gravy" },
+  { name: "Pepper Gravy", desc: "Bold black pepper curry gravy", tag: "Spicy", tagColor: "bg-maroon-light", category: "gravy" },
+  { name: "Makkhani Gravy", desc: "Silky, rich buttery makhani base", tag: "Bestseller", tagColor: "bg-primary", category: "gravy" },
+  { name: "Base Gravy", desc: "Versatile all-purpose curry base", tag: "Mild", tagColor: "bg-gold", category: "gravy" },
+  { name: "Kadai Gravy", desc: "Smoky bell pepper & onion kadai gravy", tag: "Mild", tagColor: "bg-gold", category: "gravy" },
+  { name: "Green Gravy", desc: "Fresh herb-based green curry gravy", tag: "Mild", tagColor: "bg-gold", category: "gravy" },
+  { name: "Vindaloo Gravy", desc: "Tangy & spicy Goan vindaloo base", tag: "Spicy", tagColor: "bg-maroon-light", category: "gravy" },
+  { name: "Immunity Gravy", desc: "Turmeric & spice immunity-boost gravy", tag: "Mild", tagColor: "bg-gold", category: "gravy" },
+
+  { name: "Schezwann Sauce", desc: "Fiery Schezwan with Sichuan peppercorn", tag: "Spicy", tagColor: "bg-maroon-light", category: "chinese" },
+  { name: "Manchurian Sauce", desc: "Sweet-tangy Manchurian coating sauce", tag: "Mild", tagColor: "bg-gold", category: "chinese" },
   { name: "Chilli Chicken Sauce", desc: "Indo-Chinese restaurant-style sauce", tag: "Spicy", tagColor: "bg-maroon-light", category: "chinese" },
-  { name: "Schezwan Sauce", desc: "Fiery Schezwan with Sichuan peppercorn", tag: "Spicy", tagColor: "bg-maroon-light", category: "chinese" },
-  { name: "Manchurian Gravy", desc: "Sweet-tangy Manchurian coating sauce", tag: "Mild", tagColor: "bg-gold", category: "chinese" },
+  { name: "Hot Garlic Sauce", desc: "Bold garlic-chilli Indo-Chinese sauce", tag: "Spicy", tagColor: "bg-maroon-light", category: "chinese" },
 ];
 
 const Products = () => {
