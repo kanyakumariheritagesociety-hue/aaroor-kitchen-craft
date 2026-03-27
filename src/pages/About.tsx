@@ -50,11 +50,11 @@ const About = () => {
       <section className="py-16 bg-secondary">
         <div className="container mx-auto px-4 text-center max-w-2xl">
           <motion.div {...fadeInUp}>
-            <p className="text-gold font-medium tracking-[0.3em] uppercase text-sm mb-4">A Unit Of</p>
+            <p className="text-gold font-medium tracking-[0.3em] uppercase text-sm mb-4">A Brand Of</p>
             <h2 className="font-display text-3xl font-bold text-primary mb-4">The Culinarian Hospitality</h2>
             <div className="gold-divider w-24 mx-auto mb-6" />
             <p className="text-muted-foreground leading-relaxed">
-              Aaroor Granmaas is a proud venture of The Culinarian Hospitality — a company dedicated to
+              Granmaas is a brand of The Culinarian Hospitality — a company dedicated to
               bringing innovative food solutions rooted in Indian culinary traditions to the global stage.
             </p>
           </motion.div>
