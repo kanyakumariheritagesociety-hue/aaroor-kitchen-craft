@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Mail, MapPin } from "lucide-react";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/granmaas-logo.png";
 
 const Footer = () => {
   return (
@@ -10,14 +10,13 @@ const Footer = () => {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <img src={logo} alt="Aaroor Granmaas" className="h-12 w-12 rounded-full" />
-              <div>
-                <p className="font-display text-lg font-bold">Aaroor Granmaas</p>
-                <p className="text-xs text-gold tracking-widest uppercase">Authentic Indian Sauces</p>
-              </div>
+              <img src={logo} alt="Granmaas" className="h-14 w-auto" />
             </div>
             <p className="text-sm text-primary-foreground/70 leading-relaxed">
               From traditional kitchens to modern convenience — bringing authentic Indian flavours to tables worldwide.
+            </p>
+            <p className="text-xs text-primary-foreground/40 mt-3">
+              Granmaas is a brand of The Culinarian Hospitality
             </p>
           </div>
 
@@ -76,7 +75,7 @@ const Footer = () => {
 
         <div className="gold-divider mt-12 mb-6" />
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-primary-foreground/50">
-          <p>© {new Date().getFullYear()} Aaroor Granmaas. A unit of The Culinarian Hospitality.</p>
+          <p>© {new Date().getFullYear()} Granmaas. A brand of The Culinarian Hospitality.</p>
           <p>Crafted with tradition, served with love.</p>
         </div>
       </div>

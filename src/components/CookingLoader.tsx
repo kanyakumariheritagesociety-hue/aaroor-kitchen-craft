@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/granmaas-logo.png";
 
 const CookingLoader = () => {
   const [visible, setVisible] = useState(true);
@@ -72,8 +72,7 @@ const CookingLoader = () => {
         </div>
       </div>
       <div className="mt-12 flex flex-col items-center gap-3">
-        <img src={logo} alt="Aaroor Granmaas" className="h-14 w-14 rounded-full" />
-        <p className="font-display text-lg font-bold text-primary">Aaroor Granmaas</p>
+        <img src={logo} alt="Granmaas" className="h-20 w-auto" />
         <p className="text-xs text-muted-foreground tracking-widest uppercase">Preparing your experience...</p>
       </div>
     </div>

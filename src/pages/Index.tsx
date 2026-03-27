@@ -13,12 +13,12 @@ const fadeInUp = {
 };
 
 const featuredProducts = [
-  { name: "Chicken Biriyani Sauce", tag: "Bestseller", tagColor: "bg-primary" },
-  { name: "Mutton Kulambu Paste", tag: "Spicy", tagColor: "bg-maroon-light" },
-  { name: "Tandoori Marinade", tag: "Mild", tagColor: "bg-gold" },
-  { name: "Butter Chicken Gravy", tag: "Bestseller", tagColor: "bg-primary" },
-  { name: "Schezwan Sauce", tag: "Spicy", tagColor: "bg-maroon-light" },
-  { name: "Master Gravy Base", tag: "Mild", tagColor: "bg-gold" },
+  { name: "Wedding Biriyani", tag: "Bestseller", tagColor: "bg-primary" },
+  { name: "Hyderabad Biriyani", tag: "Bestseller", tagColor: "bg-primary" },
+  { name: "Chettinadu Gravy", tag: "Spicy", tagColor: "bg-maroon-light" },
+  { name: "Makkhani Gravy", tag: "Bestseller", tagColor: "bg-primary" },
+  { name: "Schezwann Sauce", tag: "Spicy", tagColor: "bg-maroon-light" },
+  { name: "Tandoori Chicken Paste", tag: "Bestseller", tagColor: "bg-primary" },
 ];
 
 const Index = () => {
@@ -142,7 +142,7 @@ const Index = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto text-center">
             {[
-              { value: "17+", label: "Product Variants" },
+              { value: "34+", label: "Product Variants" },
               { value: "5", label: "Certifications" },
               { value: "30 min", label: "Ready to Serve" },
               { value: "100K+", label: "Units Capacity" },
@@ -219,7 +219,7 @@ const Index = () => {
               to="/products"
               className="inline-flex items-center gap-2 bg-primary text-primary-foreground font-semibold px-10 py-4 rounded-lg text-lg hover:bg-maroon-light transition-colors"
             >
-              View All 17+ Products <ArrowRight size={20} />
+              View All 34+ Products <ArrowRight size={20} />
             </Link>
           </div>
         </div>
