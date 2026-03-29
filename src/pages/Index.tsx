@@ -25,7 +25,7 @@ const Index = () => {
   return (
     <div className="pt-20">
       {/* Hero Section */}
-      <section className="relative min-h-[100vh] md:min-h-[90vh] flex items-center bg-primary overflow-hidden">
+      <section className="relative min-h-[110vh] md:min-h-[100vh] flex items-center bg-primary overflow-hidden pt-28 md:pt-32">
         <div className="absolute inset-0 bg-maroon-gradient opacity-95" />
         <div className="absolute inset-0 opacity-[0.03]" style={{
           backgroundImage: `radial-gradient(circle at 1px 1px, hsl(var(--gold)) 1px, transparent 0)`,
