@@ -114,79 +114,86 @@ const Navbar = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="lg:hidden fixed inset-0 z-40 flex flex-col"
-            style={{ backgroundColor: 'hsl(40, 33%, 98%)' }}
+            className="lg:hidden fixed inset-0 z-40"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
           >
-            {/* Spacer for navbar height */}
-            <div className="h-20 shrink-0" />
+            <div className="absolute inset-0 bg-background" />
 
-            <div className="flex-1 flex flex-col justify-center px-8">
-              <motion.div
-                className="gold-divider w-full mb-8"
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              />
-              <div className="flex flex-col gap-2">
-                {navLinks.map((link, i) => (
-                  <motion.div
-                    key={link.to}
-                    initial={{ opacity: 0, x: -30, filter: "blur(8px)" }}
-                    animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, x: -30, filter: "blur(8px)" }}
-                    transition={{ duration: 0.4, delay: 0.1 + i * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <Link
-                      to={link.to}
-                      onClick={() => setIsOpen(false)}
-                      className={`group flex items-center gap-4 px-6 py-4 rounded-xl transition-all duration-300 ${
-                        location.pathname === link.to
-                          ? "bg-primary text-primary-foreground shadow-premium"
-                          : "text-foreground hover:bg-secondary hover:pl-8"
-                      }`}
+            <div className="relative flex h-full flex-col">
+              {/* Keep space for fixed header + close icon */}
+              <div className="h-20 shrink-0 border-b border-gold/20 bg-background/95 backdrop-blur-xl" />
+
+              <div className="flex-1 overflow-y-auto px-6 pb-8 pt-6">
+                <motion.div
+                  className="gold-divider w-full mb-6"
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                />
+
+                <div className="flex flex-col gap-3">
+                  {navLinks.map((link, i) => (
+                    <motion.div
+                      key={link.to}
+                      initial={{ opacity: 0, x: -24, filter: "blur(6px)" }}
+                      animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                      exit={{ opacity: 0, x: -24, filter: "blur(6px)" }}
+                      transition={{ duration: 0.35, delay: 0.08 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}
                     >
-                      <span
-                        className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                      <Link
+                        to={link.to}
+                        onClick={() => setIsOpen(false)}
+                        className={`group flex items-center gap-4 rounded-xl px-6 py-4 transition-all duration-300 ${
                           location.pathname === link.to
-                            ? "bg-gold scale-125"
-                            : "bg-gold/30 group-hover:bg-gold group-hover:scale-110"
+                            ? "bg-primary text-primary-foreground shadow-premium"
+                            : "bg-card text-foreground hover:bg-secondary"
                         }`}
-                      />
-                      <span className="text-lg font-semibold tracking-widest uppercase">
-                        {link.label}
-                      </span>
-                      {location.pathname === link.to && (
-                        <motion.span
-                          className="ml-auto text-xs text-gold font-medium tracking-wider"
-                          initial={{ opacity: 0, x: -10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: 0.2 + i * 0.05 }}
-                        >
-                          ●
-                        </motion.span>
-                      )}
-                    </Link>
-                  </motion.div>
-                ))}
+                      >
+                        <span
+                          className={`h-2 w-2 rounded-full transition-all duration-300 ${
+                            location.pathname === link.to
+                              ? "bg-gold scale-125"
+                              : "bg-gold/40 group-hover:bg-gold group-hover:scale-110"
+                          }`}
+                        />
+                        <span className="text-base font-semibold tracking-widest uppercase">
+                          {link.label}
+                        </span>
+
+                        {location.pathname === link.to && (
+                          <motion.span
+                            className="ml-auto text-xs font-medium tracking-wider text-gold"
+                            initial={{ opacity: 0, x: -8 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 0.15 + i * 0.04 }}
+                          >
+                            ●
+                          </motion.span>
+                        )}
+                      </Link>
+                    </motion.div>
+                  ))}
+                </div>
+
+                <motion.div
+                  className="gold-divider mt-6 w-full"
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                />
+
+                <motion.p
+                  className="mt-5 text-center text-xs text-muted-foreground"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.45 }}
+                >
+                  Granmaas is a brand of The Culinarian Hospitality
+                </motion.p>
               </div>
-              <motion.div
-                className="gold-divider w-full mt-8"
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              />
-              <motion.p
-                className="text-xs text-muted-foreground text-center mt-6"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.6 }}
-              >
-                Granmaas is a brand of The Culinarian Hospitality
-              </motion.p>
             </div>
           </motion.div>
         )}
