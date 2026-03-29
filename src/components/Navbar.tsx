@@ -114,7 +114,8 @@ const Navbar = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="lg:hidden fixed inset-0 top-0 z-40 bg-background flex flex-col"
+            className="lg:hidden fixed inset-0 top-0 z-40 bg-cream flex flex-col"
+            style={{ backgroundColor: 'hsl(40, 33%, 98%)' }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
