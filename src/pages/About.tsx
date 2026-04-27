@@ -31,9 +31,9 @@ const About = () => {
               <div className="gold-divider w-24 mb-6" />
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>
-                  Every great recipe has a story, and ours begins in the kitchens of Aaroor, a quaint coastal
-                  town in Kerala, India. It was here that our grandmother spent decades perfecting spice blends
-                  that became the heart of every family gathering.
+                  Every great recipe has a story, and ours begins in the kitchens of Aaroor, a quaint village
+                  in Thiruvarur, Tamil Nadu, India. It was here that our grandmother spent decades perfecting
+                  spice blends that became the heart of every family gathering.
                 </p>
                 <p>
                   Her cooking was legendary — the kind that brought neighbours to the door and turned meals into
