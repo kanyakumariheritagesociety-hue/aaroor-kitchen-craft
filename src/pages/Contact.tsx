@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { MapPin, Mail, ArrowRight } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
+import SEO from "@/components/SEO";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -21,6 +22,11 @@ const Contact = () => {
 
   return (
     <div className="pt-20">
+      <SEO
+        title="Contact Aaroor Granmaas — Bulk &amp; Export Inquiries | Chennai"
+        description="Contact Aaroor Granmaas for bulk orders, export pricing, distribution &amp; partnership inquiries. Based in Choolaimedu, Chennai. Email info@aaroorgranmaas.com."
+        keywords="contact Aaroor Granmaas, Granmaas Chennai, bulk Indian sauce inquiry, sauce manufacturer contact"
+      />
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <SectionHeading title="Get In Touch" subtitle="We'd love to hear from you. Reach out for inquiries, partnerships, or just to say hello." />

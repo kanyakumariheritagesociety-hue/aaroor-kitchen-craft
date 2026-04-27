@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Heart, Target, Eye } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import ImagePlaceholder from "@/components/ImagePlaceholder";
+import SEO from "@/components/SEO";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -13,6 +14,11 @@ const fadeInUp = {
 const About = () => {
   return (
     <div className="pt-20">
+      <SEO
+        title="About Aaroor Granmaas — Authentic Indian Sauces by The Culinarian Hospitality"
+        description="Discover the story behind Aaroor Granmaas — premium Indian cooking sauces born from a grandmother's recipes. A brand of The Culinarian Hospitality, Chennai."
+        keywords="about Aaroor Granmaas, The Culinarian Hospitality, Indian sauce brand story, authentic Indian recipes"
+      />
       {/* Brand Story */}
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
