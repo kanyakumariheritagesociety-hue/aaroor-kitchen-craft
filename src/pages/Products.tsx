@@ -2,6 +2,18 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import SectionHeading from "@/components/SectionHeading";
 import ImagePlaceholder from "@/components/ImagePlaceholder";
+import SEO from "@/components/SEO";
+import imgChettinadu from "@/assets/products/chettinadu-gravy.png";
+import imgHyderabad from "@/assets/products/hyderabad-biriyani.png";
+import imgKadai from "@/assets/products/kadai-gravy.png";
+import imgVatha from "@/assets/products/vatha-kulambu.png";
+
+const productImages: Record<string, string> = {
+  "Chettinadu Gravy": imgChettinadu,
+  "Hyderabad Biriyani": imgHyderabad,
+  "Kadai Gravy": imgKadai,
+  "Vatha Kulambu": imgVatha,
+};
 
 const categories = [
   { id: "all", label: "All Products" },
@@ -63,6 +75,11 @@ const Products = () => {
 
   return (
     <div className="pt-20">
+      <SEO
+        title="Premium Indian Cooking Sauces & Pastes — Biriyani, Gravy, Tandoori | Aaroor Granmaas"
+        description="Explore 34+ authentic ready-to-cook Indian sauces: Hyderabad Biriyani, Chettinadu Gravy, Vatha Kulambu, Tandoori paste, Schezwan & more. FSSAI certified. Bulk &amp; export ready."
+        keywords="Indian cooking sauces, biriyani paste, Hyderabad biriyani sauce, Chettinadu gravy, Vatha kulambu, tandoori paste, schezwan sauce, Indian gravy manufacturer, ready to cook sauces"
+      />
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <SectionHeading
@@ -97,7 +114,16 @@ const Products = () => {
                 transition={{ duration: 0.4, delay: i * 0.05 }}
                 className="bg-card rounded-xl overflow-hidden shadow-premium hover:scale-[1.02] transition-transform border border-gold/10"
               >
-                <ImagePlaceholder label="Product Image" aspectRatio="aspect-square" />
+                {productImages[product.name] ? (
+                  <img
+                    src={productImages[product.name]}
+                    alt={`${product.name} — Aaroor Granmaas premium Indian cooking sauce`}
+                    loading="lazy"
+                    className="w-full aspect-square object-cover"
+                  />
+                ) : (
+                  <ImagePlaceholder label="Product Image" aspectRatio="aspect-square" />
+                )}
                 <div className="p-5">
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <h3 className="font-display text-lg font-semibold text-primary">{product.name}</h3>
