@@ -7,6 +7,18 @@ import {
 import logo from "@/assets/granmaas-logo.png";
 import CertificationMarquee from "@/components/CertificationMarquee";
 import ImagePlaceholder from "@/components/ImagePlaceholder";
+import SEO from "@/components/SEO";
+import imgChettinadu from "@/assets/products/chettinadu-gravy.png";
+import imgHyderabad from "@/assets/products/hyderabad-biriyani.png";
+import imgKadai from "@/assets/products/kadai-gravy.png";
+import imgVatha from "@/assets/products/vatha-kulambu.png";
+
+const productImages: Record<string, string> = {
+  "Chettinadu Gravy": imgChettinadu,
+  "Hyderabad Biriyani": imgHyderabad,
+  "Kadai Gravy": imgKadai,
+  "Vatha Kulambu": imgVatha,
+};
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -65,6 +77,10 @@ const categoryGroups = [
 const Brochure = () => {
   return (
     <div className="pt-20">
+      <SEO
+        title="Granmaas Digital Brochure — Authentic Indian Cooking Sauces Catalogue"
+        description="View the complete Aaroor Granmaas product catalogue: 34+ authentic ready-to-cook Indian sauces across 7 categories. Bulk &amp; export pricing on request."
+      />
       {/* Cover */}
       <section className="min-h-[80vh] flex items-center justify-center bg-primary relative overflow-hidden">
         <div className="absolute inset-0 bg-maroon-gradient opacity-90" />
