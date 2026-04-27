@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Shield, Factory, Award, Globe, ArrowRight } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import CertificationMarquee from "@/components/CertificationMarquee";
+import SEO from "@/components/SEO";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -30,6 +31,11 @@ const Export = () => {
 
   return (
     <div className="pt-20">
+      <SEO
+        title="Bulk Indian Sauces Export & Wholesale Supplier | Aaroor Granmaas"
+        description="Partner with India's leading FSSAI &amp; Spices Board certified Indian cooking sauce exporter. Bulk supply 100 to 100,000+ units. Restaurants, retailers, distributors worldwide."
+        keywords="Indian sauce exporter, bulk Indian sauces, wholesale Indian gravy, FSSAI certified exporter, Spices Board certified, Indian food export India"
+      />
       {/* Hero */}
       <section className="py-20 bg-primary">
         <div className="container mx-auto px-4 text-center">

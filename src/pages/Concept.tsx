@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Scissors, Flame, UtensilsCrossed, X, Check, Home, ChefHat, Globe, Play, Building2 } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
+import SEO from "@/components/SEO";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -12,6 +13,11 @@ const fadeInUp = {
 const Concept = () => {
   return (
     <div className="pt-20">
+      <SEO
+        title="Cut, Boil & Serve — Our Cooking Concept | Aaroor Granmaas"
+        description="A revolutionary 3-step cooking process: Cut, Boil & Serve. Restaurant-quality authentic Indian dishes in under 30 minutes with Aaroor Granmaas sauces."
+        keywords="cut boil serve, easy Indian cooking, ready to cook concept, 30 minute Indian recipes"
+      />
       {/* Intro */}
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4 max-w-3xl text-center">
