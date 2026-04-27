@@ -4,6 +4,11 @@ import { ArrowRight, Scissors, Flame, UtensilsCrossed, Shield, Award, Truck, Sta
 import SectionHeading from "@/components/SectionHeading";
 import ImagePlaceholder from "@/components/ImagePlaceholder";
 import CertificationMarquee from "@/components/CertificationMarquee";
+import SEO from "@/components/SEO";
+import imgChettinadu from "@/assets/products/chettinadu-gravy.png";
+import imgHyderabad from "@/assets/products/hyderabad-biriyani.png";
+import imgKadai from "@/assets/products/kadai-gravy.png";
+import imgVatha from "@/assets/products/vatha-kulambu.png";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -13,17 +18,22 @@ const fadeInUp = {
 };
 
 const featuredProducts = [
-  { name: "Wedding Biriyani", tag: "Bestseller", tagColor: "bg-primary" },
-  { name: "Hyderabad Biriyani", tag: "Bestseller", tagColor: "bg-primary" },
-  { name: "Chettinadu Gravy", tag: "Spicy", tagColor: "bg-maroon-light" },
-  { name: "Makkhani Gravy", tag: "Bestseller", tagColor: "bg-primary" },
-  { name: "Schezwann Sauce", tag: "Spicy", tagColor: "bg-maroon-light" },
-  { name: "Tandoori Chicken Paste", tag: "Bestseller", tagColor: "bg-primary" },
+  { name: "Hyderabad Biriyani", tag: "Bestseller", tagColor: "bg-primary", image: imgHyderabad },
+  { name: "Chettinadu Gravy", tag: "Spicy", tagColor: "bg-maroon-light", image: imgChettinadu },
+  { name: "Vatha Kulambu", tag: "Spicy", tagColor: "bg-maroon-light", image: imgVatha },
+  { name: "Kadai Gravy", tag: "Mild", tagColor: "bg-gold", image: imgKadai },
+  { name: "Wedding Biriyani", tag: "Bestseller", tagColor: "bg-primary", image: null },
+  { name: "Tandoori Chicken Paste", tag: "Bestseller", tagColor: "bg-primary", image: null },
 ];
 
 const Index = () => {
   return (
     <div className="pt-20">
+      <SEO
+        title="Aaroor Granmaas — #1 Premium Indian Cooking Sauces Manufacturer & Exporter | Chennai"
+        description="India's premium ready-to-cook Indian cooking sauce manufacturer & exporter. FSSAI &amp; Spices Board certified. Bulk supply for restaurants, cloud kitchens & retailers worldwide. Cut, Boil & Serve authentic biriyani, gravy &amp; tandoori sauces."
+        keywords="best Indian cooking sauces, biriyani sauce manufacturer, ready to cook Indian sauces, FSSAI certified sauce manufacturer Chennai, Indian gravy exporter, cloud kitchen sauces, bulk Indian sauces"
+      />
       {/* Hero Section */}
       <section className="relative min-h-[110vh] md:min-h-[100vh] flex items-center bg-primary overflow-hidden pt-28 md:pt-32">
         <div className="absolute inset-0 bg-maroon-gradient opacity-95" />
@@ -201,7 +211,16 @@ const Index = () => {
                 transition={{ duration: 0.5, delay: i * 0.1 }}
                 className="bg-card rounded-xl overflow-hidden shadow-premium hover:scale-[1.02] transition-transform"
               >
-                <ImagePlaceholder label="Product Image" aspectRatio="aspect-square" />
+                {product.image ? (
+                  <img
+                    src={product.image}
+                    alt={`${product.name} — Aaroor Granmaas authentic Indian cooking sauce`}
+                    loading="lazy"
+                    className="w-full aspect-square object-cover"
+                  />
+                ) : (
+                  <ImagePlaceholder label="Product Image" aspectRatio="aspect-square" />
+                )}
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-2">
                     <h3 className="font-display text-lg font-semibold text-primary">{product.name}</h3>
