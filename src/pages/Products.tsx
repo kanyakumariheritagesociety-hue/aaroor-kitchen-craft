@@ -79,6 +79,37 @@ const Products = () => {
         title="Premium Indian Cooking Sauces & Pastes — Biriyani, Gravy, Tandoori | Aaroor Granmaas"
         description="Explore 34+ authentic ready-to-cook Indian sauces: Hyderabad Biriyani, Chettinadu Gravy, Vatha Kulambu, Tandoori paste, Schezwan & more. FSSAI certified. Bulk &amp; export ready."
         keywords="Indian cooking sauces, biriyani paste, Hyderabad biriyani sauce, Chettinadu gravy, Vatha kulambu, tandoori paste, schezwan sauce, Indian gravy manufacturer, ready to cook sauces"
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Aaroor Granmaas — Full Product Catalog",
+          itemListElement: products.map((p, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            item: {
+              "@type": "Product",
+              name: p.name,
+              description: p.desc,
+              image: "https://www.granmaas.org/images/granmaas-logo.png",
+              brand: { "@type": "Brand", name: "Aaroor Granmaas" },
+              manufacturer: { "@type": "Organization", name: "Aaroor Granmaas" },
+              category: "Indian Cooking Sauce",
+              sku: `GRM-${p.name.replace(/\s+/g, "-").toUpperCase()}`,
+              offers: {
+                "@type": "AggregateOffer",
+                priceCurrency: "INR",
+                lowPrice: "150",
+                highPrice: "2500",
+                offerCount: "1",
+                availability: "https://schema.org/InStock",
+                url: "https://www.granmaas.org/products",
+                seller: { "@type": "Organization", name: "Aaroor Granmaas" },
+                businessFunction: "https://schema.org/Sell",
+                eligibleQuantity: { "@type": "QuantitativeValue", value: "1", unitCode: "KGM" },
+              },
+            },
+          })),
+        }}
       />
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
