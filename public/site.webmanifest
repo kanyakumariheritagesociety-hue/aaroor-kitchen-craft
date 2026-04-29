@@ -1,0 +1,12 @@
+{
+  "name": "Aaroor Granmaas",
+  "short_name": "Granmaas",
+  "description": "Premium Indian ready-to-cook cooking sauces manufacturer & exporter — FSSAI & Spices Board certified, Chennai, India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#5C0011",
+  "theme_color": "#5C0011",
+  "icons": [
+    { "src": "/images/granmaas-logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
