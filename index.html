@@ -43,12 +43,22 @@
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "Aaroor Granmaas",
-      "alternateName": "Granmaas",
-      "description": "Premium authentic Indian ready-to-cook sauces manufacturer and exporter based in Chennai, India. FSSAI and Spices Board certified.",
+      "alternateName": ["Granmaas", "Aaroor Granmaas Cooking Sauces"],
+      "legalName": "The Culinarian Hospitality",
+      "description": "Premium authentic Indian ready-to-cook sauces manufacturer and exporter based in Chennai, India. FSSAI and Spices Board certified. Bulk supply for restaurants, cloud kitchens, retailers and global export.",
       "url": "https://www.granmaas.org",
       "logo": "https://www.granmaas.org/images/granmaas-logo.png",
       "image": "https://www.granmaas.org/images/granmaas-logo.png",
       "email": "info@aaroorgranmaas.com",
+      "foundingLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Aaroor village, Thiruvarur",
+          "addressRegion": "Tamil Nadu",
+          "addressCountry": "IN"
+        }
+      },
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "12/29, (K.K Complex) Ist Floor, Choolaimedu High Road, Choolaimedu",
@@ -57,15 +67,64 @@
         "postalCode": "600094",
         "addressCountry": "IN"
       },
+      "areaServed": [
+        { "@type": "Country", "name": "India" },
+        { "@type": "Place", "name": "Worldwide" }
+      ],
+      "knowsAbout": [
+        "Indian cooking sauces",
+        "Biriyani sauce manufacturing",
+        "Tandoori paste",
+        "Chettinadu gravy",
+        "Hyderabad biriyani",
+        "Vatha kulambu",
+        "Indo-Chinese sauces",
+        "FSSAI certified food manufacturing",
+        "Spices Board India export",
+        "Cloud kitchen ingredients",
+        "Restaurant bulk supply"
+      ],
       "parentOrganization": {
         "@type": "Organization",
         "name": "The Culinarian Hospitality"
       },
-      "contactPoint": {
+      "contactPoint": [{
         "@type": "ContactPoint",
         "contactType": "sales",
         "email": "info@aaroorgranmaas.com",
+        "areaServed": "Worldwide",
         "availableLanguage": ["English", "Tamil", "Hindi"]
+      },{
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "info@aaroorgranmaas.com",
+        "areaServed": "IN",
+        "availableLanguage": ["English", "Tamil", "Hindi"]
+      }],
+      "sameAs": [
+        "https://www.granmaas.org"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Indian Cooking Sauce Manufacturing & Export",
+      "provider": { "@type": "Organization", "name": "Aaroor Granmaas", "url": "https://www.granmaas.org" },
+      "areaServed": [{ "@type": "Country", "name": "India" }, { "@type": "Place", "name": "Worldwide" }],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Aaroor Granmaas Cooking Sauce Categories",
+        "itemListElement": [
+          { "@type": "OfferCatalog", "name": "Biriyani Sauces" },
+          { "@type": "OfferCatalog", "name": "Kulambu" },
+          { "@type": "OfferCatalog", "name": "Variety Rice Mix" },
+          { "@type": "OfferCatalog", "name": "Pastes" },
+          { "@type": "OfferCatalog", "name": "Tandoori & Kebab" },
+          { "@type": "OfferCatalog", "name": "Gravies" },
+          { "@type": "OfferCatalog", "name": "Chinese Sauces" }
+        ]
       }
     }
     </script>
