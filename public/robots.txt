@@ -1,4 +1,19 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+
+# Block aggressive AI scrapers we don't want training on the site (optional)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
 
 Sitemap: https://www.granmaas.org/sitemap.xml
+Host: https://www.granmaas.org
