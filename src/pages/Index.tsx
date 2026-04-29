@@ -33,6 +33,51 @@ const Index = () => {
         title="Aaroor Granmaas — #1 Premium Indian Cooking Sauces Manufacturer & Exporter | Chennai"
         description="India's premium ready-to-cook Indian cooking sauce manufacturer & exporter. FSSAI &amp; Spices Board certified. Bulk supply for restaurants, cloud kitchens & retailers worldwide. Cut, Boil & Serve authentic biriyani, gravy &amp; tandoori sauces."
         keywords="best Indian cooking sauces, biriyani sauce manufacturer, ready to cook Indian sauces, FSSAI certified sauce manufacturer Chennai, Indian gravy exporter, cloud kitchen sauces, bulk Indian sauces"
+        schema={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "ItemList",
+              "name": "Featured Aaroor Granmaas Cooking Sauces",
+              "itemListElement": featuredProducts.map((p, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                item: {
+                  "@type": "Product",
+                  name: p.name,
+                  description: `${p.name} — premium ready-to-cook Indian cooking sauce by Aaroor Granmaas. Authentic taste, FSSAI certified, bulk supply for restaurants & cloud kitchens.`,
+                  image: "https://www.granmaas.org/images/granmaas-logo.png",
+                  brand: { "@type": "Brand", name: "Aaroor Granmaas" },
+                  manufacturer: { "@type": "Organization", name: "Aaroor Granmaas" },
+                  category: "Indian Cooking Sauce",
+                  sku: `GRM-${p.name.replace(/\s+/g, "-").toUpperCase()}`,
+                  offers: {
+                    "@type": "AggregateOffer",
+                    priceCurrency: "INR",
+                    lowPrice: "150",
+                    highPrice: "2500",
+                    offerCount: "1",
+                    availability: "https://schema.org/InStock",
+                    url: "https://www.granmaas.org/products",
+                    seller: { "@type": "Organization", name: "Aaroor Granmaas" },
+                    businessFunction: "https://schema.org/Sell",
+                    eligibleQuantity: {
+                      "@type": "QuantitativeValue",
+                      value: "1",
+                      unitCode: "KGM",
+                    },
+                  },
+                },
+              })),
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: "https://www.granmaas.org/" },
+              ],
+            },
+          ],
+        }}
       />
       {/* Hero Section */}
       <section className="relative min-h-[110vh] md:min-h-[100vh] flex items-center bg-primary overflow-hidden pt-28 md:pt-32">
