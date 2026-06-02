@@ -211,6 +211,18 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Heritage Line */}
+      <section className="py-14 bg-background border-b border-gold/10">
+        <div className="container mx-auto px-4 text-center max-w-3xl">
+          <motion.p {...fadeInUp} className="font-display text-xl md:text-2xl text-primary italic leading-relaxed">
+            Rooted in Anjammal's timeless cooking traditions, crafted by Chef Senthilkumar for today's global kitchens.
+          </motion.p>
+          <p className="text-sm text-muted-foreground mt-3 tracking-wide">
+            Granmaas is a brand of The Culinarian Hospitality
+          </p>
+        </div>
+      </section>
+
       {/* Cut, Boil & Serve */}
       <section className="py-24 bg-background">
         <div className="container mx-auto px-4">

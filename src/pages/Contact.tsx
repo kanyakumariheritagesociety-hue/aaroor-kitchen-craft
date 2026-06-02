@@ -52,7 +52,7 @@ const Contact = () => {
                     </div>
                     <div>
                       <p className="font-medium text-foreground">Email</p>
-                      <p className="text-sm text-muted-foreground">info@aaroorgranmaas.com</p>
+                      <p className="text-sm text-muted-foreground">info@granmaas.org</p>
                     </div>
                   </div>
                 </div>
