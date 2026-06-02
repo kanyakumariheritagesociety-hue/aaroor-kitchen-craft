@@ -106,7 +106,7 @@ const Index = () => {
               className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gold/30 bg-gold/5 mb-8"
             >
               <span className="text-gold font-medium tracking-[0.25em] uppercase text-xs md:text-sm">
-                Authentic Indian Cooking Sauces
+                Authentic Indian Cooking Gravies
               </span>
             </motion.div>
 
@@ -114,28 +114,28 @@ const Index = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.15 }}
-              className="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-primary-foreground mb-6 leading-[1.1]"
+              className="font-display text-4xl md:text-6xl lg:text-7xl font-bold text-primary-foreground mb-6 leading-[1.1]"
             >
-              Taste the{" "}
-              <span className="text-gradient-gold">Tradition</span>
+              Authentic Taste<br />
+              <span className="text-gradient-gold">Timeless Grace</span>
             </motion.h1>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.3 }}
-              className="text-primary-foreground/75 text-lg md:text-2xl mb-6 max-w-2xl mx-auto leading-relaxed"
+              className="text-primary-foreground/75 text-lg md:text-2xl mb-6 max-w-3xl mx-auto leading-relaxed"
             >
-              Premium ready-to-cook Indian sauces — trusted by restaurants, cloud kitchens, and retailers across the globe.
+              Premium ready-to-cook Indian gravies crafted from the culinary vision and signature recipes of Chef Senthilkumar — featuring authentic recipes of every region. Trusted by restaurants, cloud kitchens, and home kitchens across the globe.
             </motion.p>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.4 }}
-              className="text-primary-foreground/50 text-base md:text-lg mb-10 max-w-xl mx-auto"
+              className="text-primary-foreground/50 text-base md:text-lg mb-10 max-w-xl mx-auto uppercase tracking-wider"
             >
-              FSSAI & Spices Board certified. Now accepting international distribution partnerships.
+              FSSAI & Spices Board Certified — Now Accepting International Distribution Partnerships
             </motion.p>
 
             <motion.div
@@ -167,9 +167,9 @@ const Index = () => {
               className="flex flex-wrap justify-center gap-6 md:gap-12"
             >
               {[
-                { label: "Cut", icon: Scissors },
-                { label: "Boil", icon: Flame },
-                { label: "Serve", icon: UtensilsCrossed },
+                { label: "Cut It", icon: Scissors },
+                { label: "Pour It", icon: Flame },
+                { label: "Sorted", icon: UtensilsCrossed },
               ].map((item, i) => (
                 <motion.div
                   key={item.label}
@@ -215,14 +215,14 @@ const Index = () => {
       <section className="py-24 bg-background">
         <div className="container mx-auto px-4">
           <SectionHeading
-            title="Cut, Boil & Serve"
-            subtitle="Three simple steps to authentic Indian meals — no expertise needed. Perfect for restaurants, cloud kitchens, and home cooks."
+            title="Cut It · Pour It · Sorted"
+            subtitle="Three simple steps to authentic Indian flavours — no expertise needed. Perfect for restaurants, cloud kitchens, and home cooks."
           />
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
             {[
-              { icon: Scissors, title: "Cut", desc: "Prepare your fresh ingredients — meat, vegetables, or paneer. No marination or pre-cooking required." },
-              { icon: Flame, title: "Boil", desc: "Add Aaroor Granmaas sauce, bring to a boil, and let the authentic spice blend infuse every bite." },
-              { icon: UtensilsCrossed, title: "Serve", desc: "Plate up a restaurant-quality Indian dish in under 30 minutes. Consistent taste, every single time." },
+              { icon: Scissors, title: "Cut It", desc: "Prepare your fresh meat, vegetables, or paneer. No marination required." },
+              { icon: Flame, title: "Pour It", desc: "Add Aaroor Granmaas gravies, bring to a boil and let the authentic spice blend infuse every single time." },
+              { icon: UtensilsCrossed, title: "Sorted", desc: "Plate up a restaurant-quality authentic Indian flavour dish within 30 minutes — consistent taste, every single time." },
             ].map((step, i) => (
               <motion.div
                 key={step.title}
@@ -298,7 +298,7 @@ const Index = () => {
               { icon: Star, title: "Authentic Recipes", desc: "Time-honoured family recipes handed down through generations of traditional Indian spice mastery." },
               { icon: Shield, title: "Fully Certified", desc: "FSSAI, Spices Board, DGFT, MSME & GST certified — meeting international food safety standards." },
               { icon: Globe, title: "Export Ready", desc: "Globally compliant packaging, labelling, and documentation for seamless international distribution." },
-              { icon: Package, title: "Scalable Supply", desc: "From 100 to 100,000+ units per order — consistent quality at any volume, any timeline." },
+              { icon: Package, title: "Scalable Supply", desc: "From 300 to 300,000+ units per order — consistent quality at any volume, any timeline." },
             ].map((item, i) => (
               <motion.div
                 key={item.title}
