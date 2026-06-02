@@ -52,7 +52,7 @@ const Footer = () => {
               </div>
               <div className="flex items-center gap-2 text-sm text-primary-foreground/70">
                 <Mail size={16} className="text-gold shrink-0" />
-                <span>info@aaroorgranmaas.com</span>
+                <span>info@granmaas.org</span>
               </div>
             </div>
           </div>
@@ -75,7 +75,7 @@ const Footer = () => {
 
         <div className="gold-divider mt-12 mb-6" />
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-primary-foreground/50">
-          <p>© {new Date().getFullYear()} Granmaas. A brand of The Culinarian Hospitality.</p>
+          <p>© 2015 Granmaas. A brand of The Culinarian Hospitality.</p>
           <p>Crafted with tradition, served with love.</p>
         </div>
       </div>

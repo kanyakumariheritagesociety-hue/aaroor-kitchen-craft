@@ -26,22 +26,26 @@ const About = () => {
             <motion.div {...fadeInUp}>
               <p className="text-gold font-medium tracking-[0.3em] uppercase text-sm mb-4">Our Story</p>
               <h1 className="font-display text-4xl md:text-5xl font-bold text-primary mb-6">
-                Born From a<br />Grandmother's Love
+                A Mother's Passion,<br />A Grandma's Legacy
               </h1>
               <div className="gold-divider w-24 mb-6" />
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>
-                  Every great recipe has a story, and ours begins in the kitchens of Aaroor, a quaint village
-                  in Thiruvarur, Tamil Nadu, India. It was here that our grandmother spent decades perfecting
-                  spice blends that became the heart of every family gathering.
+                  Every great recipe has a story, and ours begins in the kitchen of Aaroor, a quaint
+                  village in Thiruvarur, Tamil Nadu, India. It was here that Mrs Anjammal, the beloved
+                  mother of our founder, Chef Senthilkumar, spent decades perfecting traditional spice
+                  blends that became the heart of every family gathering.
                 </p>
                 <p>
-                  Her cooking was legendary — the kind that brought neighbours to the door and turned meals into
-                  memories. We wanted the world to taste that magic, and Aaroor Granmaas was born.
+                  Her cooking was legendary — the kind that brought neighbours to the door and turned
+                  simple meals into lasting memories. Inspired by her passion, dedication, and authentic
+                  flavours, Chef Senthilkumar set out to share that culinary heritage with the world,
+                  and Aaroor Granmaas was born.
                 </p>
                 <p>
-                  Today, we bottle those time-honoured recipes into premium cooking sauces that deliver authentic
-                  Indian flavour without the complexity — making traditional cooking accessible to everyone, everywhere.
+                  Today, we bring Mrs Anjammal's time-honoured recipes to modern kitchens through
+                  premium cooking sauces that deliver authentic Indian flavour without the complexity —
+                  making traditional South Indian cooking accessible to everyone, everywhere.
                 </p>
               </div>
             </motion.div>
