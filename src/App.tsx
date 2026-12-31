@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
@@ -10,6 +11,7 @@ import CookingLoader from "@/components/CookingLoader";
 import Footer from "@/components/Footer";
 import Index from "./pages/Index";
 import Products from "./pages/Products";
+import Sauce from "./pages/Sauce";
 import Concept from "./pages/Concept";
 import Export from "./pages/Export";
 import About from "./pages/About";
@@ -19,19 +21,27 @@ import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
-const App = () => (
-  <HelmetProvider>
+interface AppShellProps {
+  /** Wraps the pages in the browser's router, or in the build-time one. */
+  children: (app: ReactNode) => ReactNode;
+  helmetContext?: object;
+}
+
+export const AppShell = ({ children, helmetContext }: AppShellProps) => (
+  <HelmetProvider context={helmetContext}>
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
+      {children(
+        <>
         <ScrollToTop />
         <CookingLoader />
         <Navbar />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/products" element={<Products />} />
+          <Route path="/products/:slug" element={<Sauce />} />
           <Route path="/concept" element={<Concept />} />
           <Route path="/export" element={<Export />} />
           <Route path="/about" element={<About />} />
@@ -40,10 +50,13 @@ const App = () => (
           <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer />
-      </BrowserRouter>
+        </>
+      )}
     </TooltipProvider>
   </QueryClientProvider>
   </HelmetProvider>
 );
+
+const App = () => <AppShell>{(app) => <BrowserRouter>{app}</BrowserRouter>}</AppShell>;
 
 export default App;

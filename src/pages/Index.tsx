@@ -1,403 +1,567 @@
-import { motion } from "framer-motion";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Scissors, Flame, UtensilsCrossed, Shield, Award, Truck, Star, ChefHat, Building2, Globe, Package } from "lucide-react";
-import SectionHeading from "@/components/SectionHeading";
-import ImagePlaceholder from "@/components/ImagePlaceholder";
-import CertificationMarquee from "@/components/CertificationMarquee";
+import { ArrowRight, Menu, Play, Presentation } from "lucide-react";
 import SEO from "@/components/SEO";
-import imgChettinadu from "@/assets/products/chettinadu-gravy.png";
-import imgHyderabad from "@/assets/products/hyderabad-biriyani.png";
-import imgKadai from "@/assets/products/kadai-gravy.png";
-import imgVatha from "@/assets/products/vatha-kulambu.png";
-
-const fadeInUp = {
-  initial: { opacity: 0, y: 30 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.6 },
-};
-
-const featuredProducts = [
-  { name: "Hyderabad Biriyani", tag: "Bestseller", tagColor: "bg-primary", image: imgHyderabad },
-  { name: "Chettinadu Gravy", tag: "Spicy", tagColor: "bg-maroon-light", image: imgChettinadu },
-  { name: "Vatha Kulambu", tag: "Spicy", tagColor: "bg-maroon-light", image: imgVatha },
-  { name: "Kadai Gravy", tag: "Mild", tagColor: "bg-gold", image: imgKadai },
-  { name: "Wedding Biriyani", tag: "Bestseller", tagColor: "bg-primary", image: null },
-  { name: "Tandoori Chicken Paste", tag: "Bestseller", tagColor: "bg-primary", image: null },
-];
+import LogoLoader from "@/components/LogoLoader";
+import PresentationPlayer from "@/components/Presentation";
+import SiteMenu from "@/components/SiteMenu";
+import CertificationMarquee from "@/components/CertificationMarquee";
+import { BRAND } from "@/data/brand";
+import { FLAVOURS, CATS, dish, CAT_DISH } from "@/data/products";
+import { FAQS, familyPath } from "@/data/sauces";
+import { faqPage } from "@/data/schema";
 
 const Index = () => {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [navOpen, setNavOpen] = useState(false);
+  const closeMenu = useCallback(() => setNavOpen(false), []);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+
+    let cleanup: (() => void) | undefined;
+    let cancelled = false;
+
+    import("@/lib/flavourLabEngine")
+      .then((m) => (cancelled ? undefined : m.mountFlavourLab(el)))
+      .then((fn) => {
+        if (!fn) return;
+        if (cancelled) fn();
+        else cleanup = fn;
+      })
+      .catch((err) => {
+        console.error("[FlavourLab] init error:", err);
+      });
+
+    return () => {
+      cancelled = true;
+      cleanup?.();
+    };
+  }, []);
+
   return (
-    <div className="pt-20">
+    <>
       <SEO
-        title="Aaroor Granmaas — #1 Premium Indian Cooking Sauces Manufacturer & Exporter | Chennai"
-        description="India's premium ready-to-cook Indian cooking sauce manufacturer & exporter. FSSAI &amp; Spices Board certified. Bulk supply for restaurants, cloud kitchens & retailers worldwide. Cut, Boil & Serve authentic biriyani, gravy &amp; tandoori sauces."
-        keywords="best Indian cooking sauces, biriyani sauce manufacturer, ready to cook Indian sauces, FSSAI certified sauce manufacturer Chennai, Indian gravy exporter, cloud kitchen sauces, bulk Indian sauces"
-        schema={{
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "ItemList",
-              "name": "Featured Aaroor Granmaas Cooking Sauces",
-              "itemListElement": featuredProducts.map((p, i) => ({
-                "@type": "ListItem",
-                position: i + 1,
-                item: {
-                  "@type": "Product",
-                  name: p.name,
-                  description: `${p.name} — premium ready-to-cook Indian cooking sauce by Aaroor Granmaas. Authentic taste, FSSAI certified, bulk supply for restaurants & cloud kitchens.`,
-                  image: "https://www.granmaas.org/images/granmaas-logo.png",
-                  brand: { "@type": "Brand", name: "Aaroor Granmaas" },
-                  manufacturer: { "@type": "Organization", name: "Aaroor Granmaas" },
-                  category: "Indian Cooking Sauce",
-                  sku: `GRM-${p.name.replace(/\s+/g, "-").toUpperCase()}`,
-                  offers: {
-                    "@type": "AggregateOffer",
-                    priceCurrency: "INR",
-                    lowPrice: "150",
-                    highPrice: "2500",
-                    offerCount: "1",
-                    availability: "https://schema.org/InStock",
-                    url: "https://www.granmaas.org/products",
-                    seller: { "@type": "Organization", name: "Aaroor Granmaas" },
-                    businessFunction: "https://schema.org/Sell",
-                    eligibleQuantity: {
-                      "@type": "QuantitativeValue",
-                      value: "1",
-                      unitCode: "KGM",
-                    },
-                  },
-                },
-              })),
-            },
-            {
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://www.granmaas.org/" },
-              ],
-            },
-          ],
-        }}
+        title="Ready-to-Cook Indian Sauces from Chennai | Aaroor Granmaas"
+        description="34 ready-to-cook Indian sauces: biryani, curry gravies, kulambu, kebab marinades and more. No preservatives. For homes, restaurants and export. Made in Chennai."
+        schema={[faqPage]}
       />
-      {/* Hero Section */}
-      <section className="relative min-h-[110vh] md:min-h-[100vh] flex items-center bg-primary overflow-hidden pt-28 md:pt-32">
-        <div className="absolute inset-0 bg-maroon-gradient opacity-95" />
-        <div className="absolute inset-0 opacity-[0.03]" style={{
-          backgroundImage: `radial-gradient(circle at 1px 1px, hsl(var(--gold)) 1px, transparent 0)`,
-          backgroundSize: '40px 40px'
-        }} />
-        <motion.div
-          className="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full border border-gold/10"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-        />
-        <motion.div
-          className="absolute -bottom-60 -left-60 w-[600px] h-[600px] rounded-full border border-gold/5"
-          animate={{ rotate: -360 }}
-          transition={{ duration: 80, repeat: Infinity, ease: "linear" }}
-        />
 
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gold/30 bg-gold/5 mb-8"
-            >
-              <span className="text-gold font-medium tracking-[0.25em] uppercase text-xs md:text-sm">
-                Authentic Indian Cooking Gravies
-              </span>
-            </motion.div>
+      <div id="lab-root" ref={rootRef}>
+        {/* Loading screen */}
+        <LogoLoader id="loader" />
 
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.15 }}
-              className="font-display text-4xl md:text-6xl lg:text-7xl font-bold text-primary-foreground mb-6 leading-[1.1]"
-            >
-              Authentic Taste<br />
-              <span className="text-gradient-gold">Timeless Grace</span>
-            </motion.h1>
+        {/* Sticky 8-Scene Interactive WebGL Stage + 800svh Scroll Track */}
+        <div id="lab-track-wrap">
+          <div id="stage">
+            <div id="bigtype" aria-hidden="true" />
+            <div id="lens" aria-hidden="true" />
+            <div id="leak" aria-hidden="true" />
+            <div id="grain" aria-hidden="true" />
+            <div id="dip" aria-hidden="true" />
+            <canvas
+              id="gl"
+              tabIndex={0}
+              aria-label="Interactive 3D product stage. Use the buttons below for keyboard access."
+            />
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.3 }}
-              className="text-primary-foreground/75 text-lg md:text-2xl mb-6 max-w-3xl mx-auto leading-relaxed"
-            >
-              Premium ready-to-cook Indian gravies crafted from the culinary vision and signature recipes of Chef Senthilkumar — featuring authentic recipes of every region. Trusted by restaurants, cloud kitchens, and home kitchens across the globe.
-            </motion.p>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.4 }}
-              className="text-primary-foreground/50 text-base md:text-lg mb-10 max-w-xl mx-auto uppercase tracking-wider"
-            >
-              FSSAI & Spices Board Certified — Now Accepting International Distribution Partnerships
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.45 }}
-              className="flex flex-wrap justify-center gap-4 mb-16"
-            >
-              <Link
-                to="/export"
-                className="group inline-flex items-center gap-2 bg-gold text-charcoal font-semibold px-8 py-4 rounded-lg text-lg hover:bg-gold-light transition-all duration-300 hover:shadow-[0_10px_30px_-5px_hsl(var(--gold)/0.4)]"
-              >
-                Partner With Us
-                <ArrowRight size={20} className="transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link
-                to="/products"
-                className="inline-flex items-center gap-2 border border-gold/40 text-gold font-semibold px-8 py-4 rounded-lg text-lg hover:bg-gold/10 transition-all duration-300"
-              >
-                Explore Products
-              </Link>
-            </motion.div>
-
-            {/* Three pillars */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.6 }}
-              className="flex flex-wrap justify-center gap-6 md:gap-12"
-            >
-              {[
-                { label: "Cut It", icon: Scissors },
-                { label: "Pour It", icon: Flame },
-                { label: "Sorted", icon: UtensilsCrossed },
-              ].map((item, i) => (
-                <motion.div
-                  key={item.label}
-                  className="flex items-center gap-3 text-primary-foreground/60"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.8 + i * 0.15 }}
-                >
-                  <div className="w-12 h-12 rounded-full border border-gold/30 flex items-center justify-center">
-                    <item.icon size={18} className="text-gold" />
-                  </div>
-                  <span className="text-base font-medium tracking-wider uppercase">{item.label}</span>
-                  {i < 2 && (
-                    <span className="hidden md:inline text-gold/40 ml-3">—</span>
-                  )}
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats Bar */}
-      <section className="py-10 bg-secondary border-b border-gold/10">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto text-center">
-            {[
-              { value: "34+", label: "Product Variants" },
-              { value: "5", label: "Certifications" },
-              { value: "30 min", label: "Ready to Serve" },
-              { value: "100K+", label: "Units Capacity" },
-            ].map((stat, i) => (
-              <motion.div key={stat.label} {...fadeInUp} transition={{ delay: i * 0.1 }}>
-                <p className="font-display text-3xl md:text-4xl font-bold text-gold">{stat.value}</p>
-                <p className="text-sm text-muted-foreground mt-1">{stat.label}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Heritage Line */}
-      <section className="py-14 bg-background border-b border-gold/10">
-        <div className="container mx-auto px-4 text-center max-w-3xl">
-          <motion.p {...fadeInUp} className="font-display text-xl md:text-2xl text-primary italic leading-relaxed">
-            Rooted in Anjammal's timeless cooking traditions, crafted by Chef Senthilkumar for today's global kitchens.
-          </motion.p>
-          <p className="text-sm text-muted-foreground mt-3 tracking-wide">
-            Granmaas is a brand of The Culinarian Hospitality
-          </p>
-        </div>
-      </section>
-
-      {/* Cut, Boil & Serve */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <SectionHeading
-            title="Cut It · Pour It · Sorted"
-            subtitle="Three simple steps to authentic Indian flavours — no expertise needed. Perfect for restaurants, cloud kitchens, and home cooks."
-          />
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {[
-              { icon: Scissors, title: "Cut It", desc: "Prepare your fresh meat, vegetables, or paneer. No marination required." },
-              { icon: Flame, title: "Pour It", desc: "Add Aaroor Granmaas gravies, bring to a boil and let the authentic spice blend infuse every single time." },
-              { icon: UtensilsCrossed, title: "Sorted", desc: "Plate up a restaurant-quality authentic Indian flavour dish within 30 minutes — consistent taste, every single time." },
-            ].map((step, i) => (
-              <motion.div
-                key={step.title}
-                {...fadeInUp}
-                transition={{ duration: 0.6, delay: i * 0.15 }}
-                className="text-center p-10 border border-gold/30 rounded-xl hover:shadow-premium transition-shadow"
-              >
-                <div className="w-20 h-20 mx-auto mb-5 rounded-full bg-secondary flex items-center justify-center">
-                  <step.icon size={32} className="text-gold" />
+            <div id="hud">
+              <div className="top relative">
+                <div className="brand">
+                  <img id="logo" src={BRAND.logo} alt="Aaroor Granmaas" width={30} height={30} />
+                  <b>AAROOR GRANMAAS</b>
+                  <span>{BRAND.tagline}</span>
                 </div>
-                <h3 className="font-display text-2xl font-bold text-primary mb-3">{step.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{step.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* Featured Products */}
-      <section className="py-24 bg-secondary">
-        <div className="container mx-auto px-4">
-          <SectionHeading
-            title="Featured Products"
-            subtitle="Our most loved ready-to-cook sauces — crafted with authentic Indian spice blends for global palates."
-          />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {featuredProducts.map((product, i) => (
-              <motion.div
-                key={product.name}
-                {...fadeInUp}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="bg-card rounded-xl overflow-hidden shadow-premium hover:scale-[1.02] transition-transform"
-              >
-                {product.image ? (
-                  <img
-                    src={product.image}
-                    alt={`${product.name} — Aaroor Granmaas authentic Indian cooking sauce`}
-                    loading="lazy"
-                    className="w-full aspect-square object-cover"
-                  />
-                ) : (
-                  <ImagePlaceholder label="Product Image" aspectRatio="aspect-square" />
-                )}
-                <div className="p-6">
-                  <div className="flex items-center justify-between mb-2">
-                    <h3 className="font-display text-lg font-semibold text-primary">{product.name}</h3>
-                    <span className={`text-xs px-2.5 py-1 rounded-full text-primary-foreground ${product.tagColor}`}>
-                      {product.tag}
+                <nav className="ticks pe" id="ticks" aria-label="Scenes" />
+
+                <div className="tr">
+                  <button type="button" className="pill" id="btnNavMenu" onClick={() => setNavOpen(true)} aria-expanded={navOpen} aria-label="Open menu">
+                    <Menu className="w-3.5 h-3.5" />
+                    <span className="lbl">Menu</span>
+                  </button>
+
+                  <Link to="/#showcase" className="pill" id="btnShowcase" title="Watch our story" aria-label="Play the presentation">
+                    <Presentation className="w-[15px] h-[15px]" aria-hidden="true" />
+                    <span className="lbl">Presentation</span>
+                  </Link>
+
+                  <button type="button" className="pill" id="btnBag" aria-label="Open bag">
+                    <span className="lbl">Bag</span>
+                    <span className="count" id="bagCount">
+                      0
                     </span>
+                  </button>
+                </div>
+
+              </div>
+
+              <div className="hint" id="hint" />
+              <div id="callouts" />
+
+              {/* Specs Overlay (Scene 7 / index 6) */}
+              <section id="specs" aria-label="Specifications">
+                <div className="in">
+                  <div className="specs-grid">
+                    <div className="spec">
+                      <div className="n">
+                        <span data-count="1">0</span>
+                        <small>kg</small>
+                      </div>
+                      <div className="lab">in every pouch, ready to cut and pour.</div>
+                    </div>
+                    <div className="spec">
+                      <div className="n">
+                        <span data-count="30">0</span>
+                        <small>minutes</small>
+                      </div>
+                      <div className="lab">from opening the pouch to sitting down to eat.</div>
+                    </div>
+                    <div className="spec">
+                      <div className="n">
+                        <span data-count="0">0</span>
+                        <small>artificial additives</small>
+                      </div>
+                      <div className="lab">and no preservatives. Just good food.</div>
+                    </div>
+                    <div className="spec">
+                      <div className="n">
+                        <span data-count="7">0</span>
+                        <small>kinds of sauce</small>
+                      </div>
+                      <div className="lab">
+                        Biriyani, gravies, kulambu, pastes, rice mixes, kebab and Indo-Chinese.
+                      </div>
+                    </div>
                   </div>
-                  <p className="text-sm text-muted-foreground">Premium blend • Ready to cook • Export quality</p>
+                  <div className="certs" aria-label="Certifications">
+                    <span className="cert">FSSAI</span>
+                    <span className="cert">Spices Board</span>
+                    <span className="cert">DGFT</span>
+                    <span className="cert">MSME</span>
+                    <span className="cert">GST</span>
+                  </div>
+                  <div className="supply" aria-label="Supply capabilities">
+                    <div>
+                      <span>Kitchens</span>
+                      <span>Restaurants, cloud kitchens, catering and home cooks</span>
+                    </div>
+                    <div>
+                      <span>Consistency</span>
+                      <span>The same taste in every batch, across every outlet</span>
+                    </div>
+                    <div>
+                      <span>Export</span>
+                      <span>Packed, labelled and documented for every country we ship to</span>
+                    </div>
+                    <div>
+                      <span>Orders</span>
+                      <span>From 100 to 100,000+ units per order</span>
+                    </div>
+                  </div>
                 </div>
-              </motion.div>
-            ))}
-          </div>
-          <div className="text-center mt-12">
-            <Link
-              to="/products"
-              className="inline-flex items-center gap-2 bg-primary text-primary-foreground font-semibold px-10 py-4 rounded-lg text-lg hover:bg-maroon-light transition-colors"
-            >
-              View All 34+ Products <ArrowRight size={20} />
-            </Link>
-          </div>
-        </div>
-      </section>
+              </section>
 
-      {/* Why Choose Us */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <SectionHeading title="Why International Partners Choose Us" subtitle="What makes Aaroor Granmaas the preferred Indian sauce supplier worldwide." />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-5xl mx-auto">
-            {[
-              { icon: Star, title: "Authentic Recipes", desc: "Time-honoured family recipes handed down through generations of traditional Indian spice mastery." },
-              { icon: Shield, title: "Fully Certified", desc: "FSSAI, Spices Board, DGFT, MSME & GST certified — meeting international food safety standards." },
-              { icon: Globe, title: "Export Ready", desc: "Globally compliant packaging, labelling, and documentation for seamless international distribution." },
-              { icon: Package, title: "Scalable Supply", desc: "From 300 to 300,000+ units per order — consistent quality at any volume, any timeline." },
-            ].map((item, i) => (
-              <motion.div
-                key={item.title}
-                {...fadeInUp}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="text-center p-8"
-              >
-                <div className="w-16 h-16 mx-auto mb-5 rounded-full bg-secondary flex items-center justify-center">
-                  <item.icon size={28} className="text-gold" />
+              {/* Carousel Info (Scene 8 / index 7) */}
+              <div id="carInfo">
+                <h3 id="carName">Chettinadu Gravy</h3>
+                <p id="carSub">Fiery Chettinad-style masala gravy</p>
+                <div className="row">
+                  <button type="button" className="pill" id="carPrev" aria-label="Previous flavour">
+                    ←
+                  </button>
+                  <span className="price" id="carPrice">
+                    $0
+                  </span>
+                  <button type="button" className="pill" id="carCustom">
+                    Customise
+                  </button>
+                  <button type="button" className="pill dark" id="carAdd">
+                    Add to bag
+                  </button>
+                  <button type="button" className="pill" id="carNext" aria-label="Next flavour">
+                    →
+                  </button>
                 </div>
-                <h3 className="font-display text-xl font-semibold text-primary mb-3">{item.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{item.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Certifications */}
-      <section className="py-20 bg-secondary">
-        <div className="container mx-auto px-4">
-          <SectionHeading title="Trusted & Certified" subtitle="Quality assurance backed by India's top regulatory authorities." />
-          <CertificationMarquee />
-        </div>
-      </section>
-
-      {/* Cloud Kitchen & Restaurant Partner */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <SectionHeading title="Your Kitchen Partner" subtitle="Elevate your food business with consistent, scalable flavour — reduce kitchen complexity without compromising taste." />
-          <div className="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto">
-            <motion.div {...fadeInUp} className="p-10 border border-gold/20 rounded-xl bg-card">
-              <div className="w-16 h-16 mb-5 rounded-full bg-secondary flex items-center justify-center">
-                <ChefHat size={32} className="text-gold" />
               </div>
-              <h3 className="font-display text-2xl font-bold text-primary mb-4">Restaurant-Grade Consistency</h3>
-              <p className="text-muted-foreground leading-relaxed text-base">
-                Deliver the same signature taste across every outlet, every shift, every plate. Our sauces ensure your brand's flavour 
-                identity stays consistent — regardless of who's in the kitchen. Reduce dependency on specialised manpower while 
-                maintaining the quality your customers love and return for.
-              </p>
-            </motion.div>
-            <motion.div {...fadeInUp} transition={{ delay: 0.15 }} className="p-10 border border-gold/20 rounded-xl bg-card">
-              <div className="w-16 h-16 mb-5 rounded-full bg-secondary flex items-center justify-center">
-                <Building2 size={32} className="text-gold" />
-              </div>
-              <h3 className="font-display text-2xl font-bold text-primary mb-4">Cloud Kitchen Ready</h3>
-              <p className="text-muted-foreground leading-relaxed text-base">
-                Perfect for cloud kitchens and multi-outlet brands where speed, efficiency, and brand consistency are everything. 
-                Streamline your kitchen operations, cut down prep time dramatically, and scale your menu offerings across 
-                multiple locations without scaling complexity or staffing costs.
-              </p>
-            </motion.div>
-          </div>
-        </div>
-      </section>
 
-      {/* International Partnership CTA */}
-      <section className="py-24 bg-primary">
-        <div className="container mx-auto px-4 text-center">
-          <motion.div {...fadeInUp}>
-            <p className="text-gold font-medium tracking-[0.3em] uppercase text-sm mb-4">Global Partnerships</p>
-            <h2 className="font-display text-3xl md:text-5xl font-bold text-primary-foreground mb-6">
-              Ready to Bring Authentic Indian Flavours to Your Market?
-            </h2>
-            <p className="text-primary-foreground/70 text-lg md:text-xl mb-10 max-w-3xl mx-auto leading-relaxed">
-              We supply premium ready-to-cook Indian sauces in bulk for restaurants, retailers, distributors, and food service companies worldwide. 
-              FSSAI & Spices Board certified. Export compliant. Scalable from 100 to 100,000+ units.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <Link
-                to="/export"
-                className="inline-flex items-center gap-2 bg-gold text-charcoal font-semibold px-10 py-4 rounded-lg text-lg hover:bg-gold-light transition-colors"
-              >
-                Export & Bulk Inquiry <ArrowRight size={20} />
-              </Link>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 border border-gold text-gold font-semibold px-10 py-4 rounded-lg text-lg hover:bg-gold/10 transition-colors"
-              >
-                Contact Us
+              <div className="bottom">
+                <div className="cap">
+                  <div className="eyebrow" id="eyebrow" />
+                  <p id="caption" />
+                  <div className="flavours" id="flavours" aria-label="Sauce" />
+                  <div className="cats" id="carCats" role="group" aria-label="Jump to a category" />
+                </div>
+                <div className="dock" id="dock" aria-label="Scene actions" />
+              </div>
+
+              <svg id="ring" viewBox="0 0 74 74" aria-hidden="true">
+                <circle cx="37" cy="37" r="34" />
+              </svg>
+              <div id="toast" role="status" aria-live="polite" />
+
+              {/* Customise Sheet */}
+              <aside className="sheet" id="custom" aria-label="Customise pack" aria-hidden="true">
+                <header>
+                  <div>
+                    <div className="eyebrow">Customise</div>
+                    <h3 id="cuName">Chettinadu Gravy</h3>
+                  </div>
+                  <button type="button" className="x" data-close aria-label="Close">
+                    ✕
+                  </button>
+                </header>
+                <div className="body">
+                  <div className="field">
+                    <span>Pack size</span>
+                    <div className="seg" id="cuSize" role="group" aria-label="Pack size" />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="cuHeat">Heat</label>
+                    <input type="range" id="cuHeat" min="1" max="5" step="1" />
+                    <div className="heatrow">
+                      <span>Mild</span>
+                      <span id="cuHeatLbl">Medium</span>
+                      <span>Fiery</span>
+                    </div>
+                  </div>
+                  <div className="field">
+                    <span>Pouch finish</span>
+                    <div className="seg" id="cuFinish" role="group" aria-label="Pouch finish" />
+                  </div>
+                  <div className="field">
+                    <span>Quantity</span>
+                    <div className="qty">
+                      <button type="button" id="qMinus" aria-label="Less">
+                        −
+                      </button>
+                      <output id="qVal">1</output>
+                      <button type="button" id="qPlus" aria-label="More">
+                        +
+                      </button>
+                    </div>
+                  </div>
+                  <p className="note">
+                    You will see every change on the pouch right away. Hold any pouch to come back here.
+                  </p>
+                </div>
+                <footer>
+                  <div className="total">
+                    <span>Total</span>
+                    <b id="cuTotal">$0</b>
+                  </div>
+                  <button type="button" className="pill dark wide" id="cuAdd">
+                    Add to bag
+                  </button>
+                  <button type="button" className="pill wide" id="cuBulk">
+                    Request a bulk quote
+                  </button>
+                </footer>
+              </aside>
+
+              {/* All 34 Sauces Sheet */}
+              <aside className="sheet range" id="range" aria-label="All sauces" aria-hidden="true">
+                <header>
+                  <div>
+                    <div className="eyebrow">The range</div>
+                    <h3>All sauces</h3>
+                  </div>
+                  <button type="button" className="x" data-close aria-label="Close">
+                    ✕
+                  </button>
+                </header>
+                <div className="body" id="rangeBody" />
+              </aside>
+
+              {/* Bag Sheet */}
+              <aside className="sheet" id="bag" aria-label="Bag" aria-hidden="true">
+                <header>
+                  <div>
+                    <div className="eyebrow">Your bag</div>
+                    <h3>Bag</h3>
+                  </div>
+                  <button type="button" className="x" data-close aria-label="Close">
+                    ✕
+                  </button>
+                </header>
+                <div className="body">
+                  <div className="items" id="bagItems" />
+                </div>
+                <footer>
+                  <div className="total">
+                    <span>Subtotal</span>
+                    <b id="bagTotal">$0</b>
+                  </div>
+                  <button type="button" className="pill dark wide" id="bagEnquire">
+                    Place order enquiry
+                  </button>
+                </footer>
+              </aside>
+
+              {/* Trade & Retail Enquiry Sheet */}
+              <aside className="sheet" id="enquire" aria-label="Enquiry" aria-hidden="true">
+                <header>
+                  <div>
+                    <div className="eyebrow">Trade &amp; retail</div>
+                    <h3>Enquire</h3>
+                  </div>
+                  <button type="button" className="x" data-close aria-label="Close">
+                    ✕
+                  </button>
+                </header>
+                <div className="body">
+                  <form className="enq" id="enqForm" noValidate>
+                    <label htmlFor="eName">
+                      Name
+                      <input id="eName" name="name" autoComplete="name" required />
+                    </label>
+                    <label htmlFor="eCo">
+                      Business (optional)
+                      <input id="eCo" name="company" autoComplete="organization" />
+                    </label>
+                    <label htmlFor="eMail">
+                      Email
+                      <input id="eMail" name="email" type="email" autoComplete="email" required />
+                    </label>
+                    <label htmlFor="eType">
+                      I am a
+                      <select id="eType" name="type">
+                        <option>Home cook</option>
+                        <option>Restaurant or caterer</option>
+                        <option>Retailer or distributor</option>
+                        <option>Private-label partner</option>
+                      </select>
+                    </label>
+                    <label htmlFor="eMsg">
+                      Message
+                      <textarea id="eMsg" name="message" rows={4} />
+                    </label>
+                    <span className="err" id="eErr" />
+                    <button className="pill dark wide" type="submit">
+                      Send enquiry
+                    </button>
+                    <p className="note" id="eNote">
+                      Your bag is attached to the enquiry. You can also write to us at {BRAND.emails.primary}
+                    </p>
+                  </form>
+                </div>
+              </aside>
+            </div>
+            <PresentationPlayer />
+          </div>
+
+          {/* 8-Scene Scroll Trigger Track */}
+          <main id="track">
+            <section id="s-hero">
+              <h1 className="sr">Aaroor Granmaas: ready-to-cook Indian sauces. Tradition. Perfected.</h1>
+              <p className="sr">
+                A single Aaroor Granmaas pouch turns slowly in the light. Drag it to turn it, click for a
+                closer look, or hold it to make it yours.
+              </p>
+            </section>
+            <section id="s-rotate">
+              <h2 className="sr">Every side has a recipe</h2>
+              <p className="sr">
+                The pouch turns as you scroll, showing the recipe and the story.
+              </p>
+            </section>
+            <section id="s-explode">
+              <h2 className="sr">All the flavour, already in</h2>
+              <p className="sr">
+                Everything is slowly roasted, freshly ground and blended into one rich paste.
+              </p>
+            </section>
+            <section id="s-gravy">
+              <h2 className="sr">Cut it and pour it</h2>
+              <p className="sr">
+                The paste pours straight from the pouch into the pan.
+              </p>
+            </section>
+            <section id="s-cook">
+              <h2 className="sr">Let it bubble</h2>
+              <p className="sr">
+                Turn the flame knob and stir with the ladle inside the kadai.
+              </p>
+            </section>
+            <section id="s-dish">
+              <h2 className="sr">Restaurant, at home</h2>
+              <p className="sr">
+                Pull away the muslin cloth to reveal the finished dish.
+              </p>
+            </section>
+            <section id="s-specs">
+              <h2 className="sr">Made with care</h2>
+              <p className="sr">
+                Pack sizes, shelf life, certifications and supply capabilities.
+              </p>
+            </section>
+            <section id="s-collection">
+              <h2 className="sr">The collection</h2>
+              <p className="sr">
+                Browse the range, customise a pack and add it to your bag.
+              </p>
+            </section>
+          </main>
+        </div>
+
+        <SiteMenu open={navOpen} onClose={closeMenu} />
+
+        {/* ============ Below the scenes ============ */}
+        <section className="after-scenes relative z-[3] page-warm border-t border-[#ecdfc9]" aria-labelledby="home-story">
+          <div className="max-w-[1320px] mx-auto px-6 md:px-10 py-20 md:py-28 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <img {...dish("chettinadu")} alt="A bowl of Chettinadu gravy" loading="lazy" className="dish w-full max-w-[520px] mx-auto" />
+            <div>
+              <p className="lab-eyebrow mb-4">Our story</p>
+              <h2 id="home-story" className="font-display text-5xl md:text-6xl tracking-[-0.03em] leading-[0.98]">
+                It started in{" "}
+                <em className="italic" style={{ color: "var(--flav)" }}>a mother&apos;s kitchen.</em>
+              </h2>
+              <p className="mt-6 text-[17px] text-[#553f35] leading-relaxed max-w-xl">
+                {BRAND.matriarch} cooked for her family in Aaroor, a village in Thiruvarur, Tamil Nadu. Her son,{" "}
+                {BRAND.founder}, turned those recipes into sauces that anyone can cook with. Open a pouch, add your
+                vegetables, meat or fish, and dinner tastes like someone spent all day on it.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link to="/#showcase" className="lab-pill dark big">
+                  <Play className="w-4 h-4" fill="currentColor" /> Watch our story
+                </Link>
+                <Link to="/about" className="lab-pill big">Read more about us</Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="after-scenes relative z-[3] bg-[#fffcf6] px-6 md:px-10 pb-20 md:pb-28" aria-labelledby="home-range">
+          <div className="max-w-[1320px] mx-auto">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+              <h2 id="home-range" className="font-display text-5xl md:text-6xl tracking-[-0.03em] leading-[0.98]">
+                What are you{" "}
+                <em className="italic" style={{ color: "var(--flav)" }}>craving?</em>
+              </h2>
+              <Link to="/products" className="lab-pill big self-start md:self-auto">
+                See all {FLAVOURS.length} sauces <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
-          </motion.div>
-        </div>
-      </section>
-    </div>
+            <div className="craving">
+              {CATS.map(([key, label]) => (
+                <Link key={key} to={familyPath(key)} className="crave">
+                  <img {...dish(CAT_DISH[key])} alt="" loading="lazy" />
+                  <b>{label}</b>
+                  <span>{FLAVOURS.filter((f) => f.cat === key).length} sauces</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="trusted-certified"
+          className="relative z-[3] bg-white border-t border-[#ecdfc9] py-20 md:py-28 px-6 md:px-10"
+          aria-labelledby="trusted-heading"
+        >
+          <div className="max-w-[1320px] mx-auto space-y-14">
+            <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+              <div>
+                <p className="lab-eyebrow mb-3">Food you can trust</p>
+                <h2
+                  id="trusted-heading"
+                  className="font-display text-5xl sm:text-6xl md:text-7xl text-[#24120d] tracking-[-0.03em] leading-[0.94]"
+                >
+                  Trusted &amp;{" "}
+                  <em className="italic" style={{ color: "var(--flav)" }}>
+                    certified.
+                  </em>
+                </h2>
+              </div>
+              <p className="max-w-md text-[15px] text-[#553f35] leading-relaxed">
+                Made and exported by {BRAND.legalEntity} in Chennai, with every food safety, spice board and customs
+                paper in place for India and the UK.
+              </p>
+            </div>
+
+            {/* Certificates */}
+            <CertificationMarquee variant="grid" />
+
+            {/* Continuous Ribbon Marquee */}
+            <div className="border-y border-[#ecdfc9] py-2">
+              <CertificationMarquee variant="marquee" />
+            </div>
+
+            {/* Legal Registration & Directory Navigation Strip */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
+              <div className="lg:col-span-7 rounded-2xl border border-[#ecdfc9] bg-[#faf1e1] p-6 md:p-8 grid sm:grid-cols-2 gap-6">
+                <div>
+                  <p className="text-[13px] text-[#7f6a5c]">
+                    Our food licence
+                  </p>
+                  <p className="font-display text-3xl text-[#24120d] mt-1">
+                    {BRAND.fssaiDisplay}
+                  </p>
+                  <p className="text-xs text-[#553f35] mt-2 leading-relaxed">
+                    {BRAND.indiaAddress.full}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[13px] text-[#7f6a5c]">
+                    Our UK importer
+                  </p>
+                  <p className="font-display text-3xl text-[#24120d] mt-1">
+                    {BRAND.ukImporter.phone}
+                  </p>
+                  <p className="text-xs text-[#553f35] mt-2 leading-relaxed">
+                    {BRAND.ukImporter.entity} · {BRAND.ukImporter.contact} · {BRAND.ukImporter.address}
+                  </p>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 rounded-2xl border border-[#ecdfc9] bg-white p-6 md:p-8 flex flex-col justify-between gap-6">
+                <div>
+                  <p className="text-[13px] text-[#7f6a5c]">
+                    For your kitchen or shop
+                  </p>
+                  <h3 className="font-display text-3xl text-[#24120d] mt-1">
+                    All {FLAVOURS.length} sauces, in {CATS.length} families
+                  </h3>
+                  <p className="text-sm text-[#553f35] mt-2">
+                    See every sauce, ask about bulk orders, export and your own label, or print our brochure.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <Link to="/products" className="lab-pill dark">
+                    <span>See all sauces</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                  <Link to="/export" className="lab-pill">
+                    <span>Export &amp; Bulk</span>
+                  </Link>
+                  <Link to="/brochure" className="lab-pill">
+                    <span>Brochure</span>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="after-scenes relative z-[3] page-warm border-t border-[#ecdfc9] px-6 md:px-10 py-20 md:py-28" aria-labelledby="faq">
+          <div className="max-w-[1320px] mx-auto grid lg:grid-cols-[1fr_1.7fr] gap-10">
+            <h2 id="faq" className="font-display text-5xl md:text-6xl tracking-[-0.03em] leading-[0.98]">
+              Good{" "}
+              <em className="italic" style={{ color: "var(--flav)" }}>questions.</em>
+            </h2>
+            <div className="border-b border-[#ecdfc9]">
+              {FAQS.map(([q, a]) => (
+                <details key={q} className="faq border-t border-[#ecdfc9]">
+                  <summary>{q}</summary>
+                  <p>{a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+    </>
   );
 };
 

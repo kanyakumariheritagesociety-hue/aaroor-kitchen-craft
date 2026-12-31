@@ -1,128 +1,90 @@
-import { motion } from "framer-motion";
-import { Heart, Target, Eye } from "lucide-react";
-import SectionHeading from "@/components/SectionHeading";
-import ImagePlaceholder from "@/components/ImagePlaceholder";
+import { Link } from "react-router-dom";
+import { ArrowRight, Play } from "lucide-react";
 import SEO from "@/components/SEO";
+import { crumbs } from "@/data/schema";
+import PageHero from "@/components/PageHero";
+import CertificationMarquee from "@/components/CertificationMarquee";
+import { BRAND } from "@/data/brand";
+import { dish } from "@/data/products";
 
-const fadeInUp = {
-  initial: { opacity: 0, y: 30 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.6 },
-};
+const PROMISES = [
+  { dish: "makkhani-gravy", title: "Nothing artificial", text: "No artificial colours, no artificial flavours and no synthetic preservatives. The list on the back is easy to read." },
+  { dish: "pepper-gravy", title: "Spices from where they grow best", text: "Byadgi chillies, Tellicherry black pepper, Idukki cardamom and Guntur cloves, bought whole." },
+  { dish: "biryani", title: "A chef watches every batch", text: "Each batch is cooked at the right temperature, so it tastes the same in every kitchen and every city." },
+  { dish: "tandoori-chicken", title: "From Chennai to the world", text: "We ship from Chennai, Tamil Nadu, and have our own importer in the United Kingdom." },
+];
 
-const About = () => {
-  return (
-    <div className="pt-20">
-      <SEO
-        title="About Aaroor Granmaas — Authentic Indian Sauces by The Culinarian Hospitality"
-        description="Discover the story behind Aaroor Granmaas — premium Indian cooking sauces born from a grandmother's recipes. A brand of The Culinarian Hospitality, Chennai."
-        keywords="about Aaroor Granmaas, The Culinarian Hospitality, Indian sauce brand story, authentic Indian recipes"
+const About = () => (
+  <div className="min-h-screen page-warm text-[#24120d] pt-28 pb-24">
+    <SEO
+      title="Our Story: A Mother's Kitchen in Aaroor, Tamil Nadu | Granmaas"
+        description="Mrs Anjammal's recipes from Aaroor village in Thiruvarur, Tamil Nadu, brought to every kitchen by her son, Chef Senthilkumar. The story behind Aaroor Granmaas."
+        schema={[crumbs(["Our story", "/about"])]}
       />
-      {/* Brand Story */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
-            <motion.div {...fadeInUp}>
-              <p className="text-gold font-medium tracking-[0.3em] uppercase text-sm mb-4">Our Story</p>
-              <h1 className="font-display text-4xl md:text-5xl font-bold text-primary mb-6">
-                A Mother's Passion,<br />A Grandma's Legacy
-              </h1>
-              <div className="gold-divider w-24 mb-6" />
-              <div className="space-y-4 text-muted-foreground leading-relaxed">
-                <p>
-                  Every great recipe has a story, and ours begins in the kitchen of Aaroor, a quaint
-                  village in Thiruvarur, Tamil Nadu, India. It was here that Mrs Anjammal, the beloved
-                  mother of our founder, Chef Senthilkumar, spent decades perfecting traditional spice
-                  blends that became the heart of every family gathering.
-                </p>
-                <p>
-                  Her cooking was legendary — the kind that brought neighbours to the door and turned
-                  simple meals into lasting memories. Inspired by her passion, dedication, and authentic
-                  flavours, Chef Senthilkumar set out to share that culinary heritage with the world,
-                  and Aaroor Granmaas was born.
-                </p>
-                <p>
-                  Today, we bring Mrs Anjammal's time-honoured recipes to modern kitchens through
-                  premium cooking sauces that deliver authentic Indian flavour without the complexity —
-                  making traditional South Indian cooking accessible to everyone, everywhere.
-                </p>
+    <div className="max-w-[1320px] mx-auto px-5 md:px-10 space-y-20 md:space-y-28">
+      <PageHero
+        eyebrow={`Our story, since ${BRAND.establishedYear}`}
+        title="From"
+        accent="Aaroor"
+        after=" to every kitchen."
+        art={<img {...dish("kulambu")} alt="A bowl of kulambu" className="dish turn w-full max-w-[500px] mx-auto" />}
+        actions={
+          <>
+            <Link to="/#showcase" className="lab-pill dark big">
+              <Play className="w-4 h-4" fill="currentColor" /> Watch our story
+            </Link>
+            <Link to="/products" className="lab-pill big">See our sauces</Link>
+          </>
+        }
+      >
+        <p>
+          Every sauce we make begins in {BRAND.originVillage}, with the treasured recipes of {BRAND.matriarch}, mother of
+          our founder, {BRAND.founder}.
+        </p>
+      </PageHero>
+
+      <section className="maroon rounded-[28px] p-8 sm:p-12 lg:p-16 grid lg:grid-cols-[1.5fr_1fr] gap-10 items-end">
+        <p className="font-display text-[34px] sm:text-5xl leading-[1.12] tracking-[-0.015em]">
+          She ground her spices on stone and never rushed a pot. We still use her proportions. We simply pack them
+          with care, so they reach your kitchen just as she made them.
+        </p>
+        <div className="flex items-center gap-4">
+          <img src={BRAND.logo} alt="Aaroor Granmaas" className="w-20 h-20 object-contain shrink-0" />
+          <p className="text-[15px] leading-relaxed text-[#ecd2b2]">
+            <span className="block font-display text-2xl text-[#fbf1da]">{BRAND.legalEntity}</span>
+            The company behind Granmaas
+            <br />
+            {BRAND.fssaiDisplay}
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="promises">
+        <h2 id="promises" className="font-display text-5xl md:text-6xl tracking-[-0.025em] mb-10">What we promise you</h2>
+        <div className="grid md:grid-cols-2 gap-x-14 gap-y-10">
+          {PROMISES.map((p) => (
+            <div key={p.title} className="flex items-center gap-6">
+              <img {...dish(p.dish)} alt="" loading="lazy" className="dish w-32 sm:w-40 shrink-0" />
+              <div>
+                <h3 className="font-display text-3xl leading-tight">{p.title}</h3>
+                <p className="mt-2 text-[15.5px] text-[#553f35] leading-relaxed">{p.text}</p>
               </div>
-            </motion.div>
-            <motion.div {...fadeInUp} transition={{ delay: 0.2 }}>
-              <ImagePlaceholder label="Brand Story Image" aspectRatio="aspect-[4/5]" />
-            </motion.div>
-          </div>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* Parent Company */}
-      <section className="py-16 bg-secondary">
-        <div className="container mx-auto px-4 text-center max-w-2xl">
-          <motion.div {...fadeInUp}>
-            <p className="text-gold font-medium tracking-[0.3em] uppercase text-sm mb-4">A Brand Of</p>
-            <h2 className="font-display text-3xl font-bold text-primary mb-4">The Culinarian Hospitality</h2>
-            <div className="gold-divider w-24 mx-auto mb-6" />
-            <p className="text-muted-foreground leading-relaxed">
-              Granmaas is a brand of The Culinarian Hospitality — a company dedicated to
-              bringing innovative food solutions rooted in Indian culinary traditions to the global stage.
-            </p>
-          </motion.div>
+      <section className="space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <h2 className="font-display text-5xl md:text-6xl tracking-[-0.025em]">Registered and checked</h2>
+          <Link to="/contact" className="lab-pill dark big self-start sm:self-auto">
+            Talk to us <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
-      </section>
-
-      {/* Mission & Vision */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            {[
-              {
-                icon: Heart,
-                title: "Our Purpose",
-                desc: "To preserve and share the authentic flavours of Indian grandmothers' kitchens with the world.",
-              },
-              {
-                icon: Target,
-                title: "Our Mission",
-                desc: "Make authentic Indian cooking easy and accessible for everyone, globally — one sauce at a time.",
-              },
-              {
-                icon: Eye,
-                title: "Our Vision",
-                desc: "Become the world's most trusted Indian cooking sauce brand, found in every kitchen that loves flavour.",
-              },
-            ].map((item, i) => (
-              <motion.div
-                key={item.title}
-                {...fadeInUp}
-                transition={{ duration: 0.5, delay: i * 0.15 }}
-                className="text-center p-8 border border-gold/20 rounded-xl"
-              >
-                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-primary flex items-center justify-center">
-                  <item.icon size={28} className="text-gold" />
-                </div>
-                <h3 className="font-display text-xl font-bold text-primary mb-3">{item.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{item.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Founder Placeholder */}
-      <section className="py-16 bg-secondary">
-        <div className="container mx-auto px-4 text-center max-w-2xl">
-          <motion.div {...fadeInUp}>
-            <ImagePlaceholder label="Founder / Chef Image" aspectRatio="aspect-square" className="w-40 h-40 mx-auto rounded-full mb-6" />
-            <h3 className="font-display text-2xl font-bold text-primary mb-2">The Founder</h3>
-            <p className="text-muted-foreground text-sm">
-              Story coming soon — the passionate visionary behind Aaroor Granmaas.
-            </p>
-          </motion.div>
-        </div>
+        <CertificationMarquee variant="grid" />
       </section>
     </div>
-  );
-};
+  </div>
+);
 
 export default About;

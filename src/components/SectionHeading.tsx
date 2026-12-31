@@ -1,29 +1,33 @@
-import { motion } from "framer-motion";
+import { ReactNode } from "react";
 
 interface SectionHeadingProps {
-  title: string;
+  eyebrow?: string;
+  title: ReactNode;
   subtitle?: string;
-  light?: boolean;
+  centered?: boolean;
 }
 
-const SectionHeading = ({ title, subtitle, light }: SectionHeadingProps) => (
-  <motion.div
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.6 }}
-    className="text-center mb-12"
-  >
-    <h2 className={`font-display text-3xl md:text-4xl font-bold mb-3 ${light ? "text-primary-foreground" : "text-primary"}`}>
-      {title}
-    </h2>
-    <div className="gold-divider w-24 mx-auto mb-4" />
-    {subtitle && (
-      <p className={`text-lg max-w-2xl mx-auto ${light ? "text-primary-foreground/70" : "text-muted-foreground"}`}>
-        {subtitle}
-      </p>
-    )}
-  </motion.div>
-);
+const SectionHeading = ({
+  eyebrow,
+  title,
+  subtitle,
+  centered = false,
+}: SectionHeadingProps) => {
+  return (
+    <div className={`${centered ? "text-center max-w-2xl mx-auto" : "max-w-2xl"} mb-10 md:mb-12`}>
+      {eyebrow && (
+        <p className="lab-eyebrow mb-3">{eyebrow}</p>
+      )}
+      <h2 className="font-display text-4xl md:text-6xl text-[#24120d] tracking-[-0.03em] leading-[0.95]">
+        {title}
+      </h2>
+      {subtitle && (
+        <p className="mt-4 text-[15px] text-[#553f35] leading-relaxed">
+          {subtitle}
+        </p>
+      )}
+    </div>
+  );
+};
 
 export default SectionHeading;

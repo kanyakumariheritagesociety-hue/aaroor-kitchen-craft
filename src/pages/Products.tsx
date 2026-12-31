@@ -1,177 +1,155 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
-import SectionHeading from "@/components/SectionHeading";
-import ImagePlaceholder from "@/components/ImagePlaceholder";
+import { useMemo, useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Search, ArrowRight, Presentation } from "lucide-react";
 import SEO from "@/components/SEO";
-import imgChettinadu from "@/assets/products/chettinadu-gravy.png";
-import imgHyderabad from "@/assets/products/hyderabad-biriyani.png";
-import imgKadai from "@/assets/products/kadai-gravy.png";
-import imgVatha from "@/assets/products/vatha-kulambu.png";
+import Crumbs from "@/components/Crumbs";
+import SauceCard from "@/components/SauceCard";
+import { CATS, CAT_DISH, dish, FLAVOURS, type CategoryKey } from "@/data/products";
+import { FAMILIES, familyPath, sauceSlug } from "@/data/sauces";
+import { crumbs, sauceList } from "@/data/schema";
 
-const productImages: Record<string, string> = {
-  "Chettinadu Gravy": imgChettinadu,
-  "Hyderabad Biriyani": imgHyderabad,
-  "Kadai Gravy": imgKadai,
-  "Vatha Kulambu": imgVatha,
-};
+const Products = ({ family }: { family?: CategoryKey }) => {
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const activeCat = family ?? "all";
+  const fam = family && FAMILIES[family];
+  const [query, setQuery] = useState(params.get("q") ?? "");
 
-const categories = [
-  { id: "all", label: "All Products" },
-  { id: "biriyani", label: "Biriyani" },
-  { id: "kulambu", label: "Kulambu" },
-  { id: "variety", label: "Variety Mix" },
-  { id: "paste", label: "Paste" },
-  { id: "tandoori", label: "Tandoori & Kebab" },
-  { id: "gravy", label: "Gravies" },
-  { id: "chinese", label: "Chinese Sauce" },
-];
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return FLAVOURS.filter((f) => {
+      if (activeCat !== "all" && f.cat !== activeCat) return false;
+      if (!q) return true;
+      return (
+        f.name.toLowerCase().includes(q) ||
+        f.sub.toLowerCase().includes(q) ||
+        f.tag.toLowerCase().includes(q)
+      );
+    });
+  }, [activeCat, query]);
 
-const products = [
-  { name: "Wedding Biriyani", desc: "Grand wedding-style biriyani sauce", tag: "Bestseller", tagColor: "bg-primary", category: "biriyani" },
-  { name: "Dindugal Biriyani", desc: "Famous Dindugal-style biriyani blend", tag: "Spicy", tagColor: "bg-maroon-light", category: "biriyani" },
-  { name: "Kongu Biriyani", desc: "Kongu region traditional biriyani base", tag: "Mild", tagColor: "bg-gold", category: "biriyani" },
-  { name: "Dhonna Biriyani", desc: "Authentic dhonna-style biriyani sauce", tag: "Bestseller", tagColor: "bg-primary", category: "biriyani" },
-  { name: "Nellore Biriyani", desc: "Andhra Nellore-style spicy biriyani", tag: "Spicy", tagColor: "bg-maroon-light", category: "biriyani" },
-  { name: "Hyderabad Biriyani", desc: "Royal Hyderabadi dum biriyani base", tag: "Bestseller", tagColor: "bg-primary", category: "biriyani" },
-
-  { name: "Vatha Kulambu", desc: "Tangy tamarind-based traditional kulambu", tag: "Spicy", tagColor: "bg-maroon-light", category: "kulambu" },
-  { name: "Kara Kulambu", desc: "Rich & spicy South Indian kara kulambu", tag: "Spicy", tagColor: "bg-maroon-light", category: "kulambu" },
-  { name: "Meen Kulambu", desc: "Authentic fish curry kulambu base", tag: "Spicy", tagColor: "bg-maroon-light", category: "kulambu" },
-
-  { name: "Lemon Rice Mix", desc: "Instant lemon rice seasoning mix", tag: "Mild", tagColor: "bg-gold", category: "variety" },
-  { name: "Puliyodharai Mix", desc: "Temple-style tamarind rice mix", tag: "Mild", tagColor: "bg-gold", category: "variety" },
-  { name: "Tomato Rice Mix", desc: "Tangy tomato rice ready mix", tag: "Mild", tagColor: "bg-gold", category: "variety" },
-  { name: "Curry Leaves Mix", desc: "Fragrant curry leaves rice mix", tag: "Mild", tagColor: "bg-gold", category: "variety" },
-
-  { name: "65 Paste", desc: "Crispy 65-style fry paste", tag: "Spicy", tagColor: "bg-maroon-light", category: "paste" },
-  { name: "Sambar Paste", desc: "Authentic South Indian sambar paste", tag: "Mild", tagColor: "bg-gold", category: "paste" },
-  { name: "Fish Fry Paste", desc: "Crispy fish fry masala paste", tag: "Spicy", tagColor: "bg-maroon-light", category: "paste" },
-
-  { name: "Tangari Kebab", desc: "Smoky tangari-style kebab marinade", tag: "Spicy", tagColor: "bg-maroon-light", category: "tandoori" },
-  { name: "Badam Kebab", desc: "Rich almond-infused kebab paste", tag: "Mild", tagColor: "bg-gold", category: "tandoori" },
-  { name: "Hariyali Kebab", desc: "Minty green hariyali kebab marinade", tag: "Mild", tagColor: "bg-gold", category: "tandoori" },
-  { name: "Chicken Kebab", desc: "Classic chicken kebab spice blend", tag: "Bestseller", tagColor: "bg-primary", category: "tandoori" },
-  { name: "Tandoori Chicken Paste", desc: "Smoky clay-oven tandoori marinade", tag: "Bestseller", tagColor: "bg-primary", category: "tandoori" },
-
-  { name: "Chettinadu Gravy", desc: "Fiery Chettinad-style masala gravy", tag: "Spicy", tagColor: "bg-maroon-light", category: "gravy" },
-  { name: "South Indian Gravy", desc: "Traditional South Indian curry base", tag: "Bestseller", tagColor: "bg-primary", category: "gravy" },
-  { name: "Pepper Gravy", desc: "Bold black pepper curry gravy", tag: "Spicy", tagColor: "bg-maroon-light", category: "gravy" },
-  { name: "Makkhani Gravy", desc: "Silky, rich buttery makhani base", tag: "Bestseller", tagColor: "bg-primary", category: "gravy" },
-  { name: "Base Gravy", desc: "Versatile all-purpose curry base", tag: "Mild", tagColor: "bg-gold", category: "gravy" },
-  { name: "Kadai Gravy", desc: "Smoky bell pepper & onion kadai gravy", tag: "Mild", tagColor: "bg-gold", category: "gravy" },
-  { name: "Green Gravy", desc: "Fresh herb-based green curry gravy", tag: "Mild", tagColor: "bg-gold", category: "gravy" },
-  { name: "Vindaloo Gravy", desc: "Tangy & spicy Goan vindaloo base", tag: "Spicy", tagColor: "bg-maroon-light", category: "gravy" },
-  { name: "Immunity Gravy", desc: "Turmeric & spice immunity-boost gravy", tag: "Mild", tagColor: "bg-gold", category: "gravy" },
-
-  { name: "Schezwann Sauce", desc: "Fiery Schezwan with Sichuan peppercorn", tag: "Spicy", tagColor: "bg-maroon-light", category: "chinese" },
-  { name: "Manchurian Sauce", desc: "Sweet-tangy Manchurian coating sauce", tag: "Mild", tagColor: "bg-gold", category: "chinese" },
-  { name: "Chilli Chicken Sauce", desc: "Indo-Chinese restaurant-style sauce", tag: "Spicy", tagColor: "bg-maroon-light", category: "chinese" },
-  { name: "Hot Garlic Sauce", desc: "Bold garlic-chilli Indo-Chinese sauce", tag: "Spicy", tagColor: "bg-maroon-light", category: "chinese" },
-];
-
-const Products = () => {
-  const [active, setActive] = useState("all");
-  const filtered = active === "all" ? products : products.filter((p) => p.category === active);
+  const catLabel = CATS.find(([k]) => k === family)?.[1] ?? "";
 
   return (
-    <div className="pt-20">
+    <div className="min-h-screen page-warm text-[#24120d] pt-24 pb-24">
       <SEO
-        title="Premium Indian Cooking Sauces & Pastes — Biriyani, Gravy, Tandoori | Aaroor Granmaas"
-        description="Explore 34+ authentic ready-to-cook Indian sauces: Hyderabad Biriyani, Chettinadu Gravy, Vatha Kulambu, Tandoori paste, Schezwan & more. FSSAI certified. Bulk &amp; export ready."
-        keywords="Indian cooking sauces, biriyani paste, Hyderabad biriyani sauce, Chettinadu gravy, Vatha kulambu, tandoori paste, schezwan sauce, Indian gravy manufacturer, ready to cook sauces"
-        schema={{
-          "@context": "https://schema.org",
-          "@type": "ItemList",
-          name: "Aaroor Granmaas — Full Product Catalog",
-          itemListElement: products.map((p, i) => ({
-            "@type": "ListItem",
-            position: i + 1,
-            item: {
-              "@type": "Product",
-              name: p.name,
-              description: p.desc,
-              image: "https://www.granmaas.org/images/granmaas-logo.png",
-              brand: { "@type": "Brand", name: "Aaroor Granmaas" },
-              manufacturer: { "@type": "Organization", name: "Aaroor Granmaas" },
-              category: "Indian Cooking Sauce",
-              sku: `GRM-${p.name.replace(/\s+/g, "-").toUpperCase()}`,
-              offers: {
-                "@type": "AggregateOffer",
-                priceCurrency: "INR",
-                lowPrice: "150",
-                highPrice: "2500",
-                offerCount: "1",
-                availability: "https://schema.org/InStock",
-                url: "https://www.granmaas.org/products",
-                seller: { "@type": "Organization", name: "Aaroor Granmaas" },
-                businessFunction: "https://schema.org/Sell",
-                eligibleQuantity: { "@type": "QuantitativeValue", value: "1", unitCode: "KGM" },
-              },
-            },
-          })),
-        }}
+        title={fam ? `${fam.seo} | Aaroor Granmaas` : "All 34 Ready-to-Cook Indian Sauces | Aaroor Granmaas"}
+        description={
+          fam
+            ? `${fam.intro.split(". ")[0].replace(/\.$/, "")}. ${FLAVOURS.filter((f) => f.cat === family).map((f) => f.name).slice(0, 3).join(", ")} and more.`
+            : "See every Aaroor Granmaas sauce: biryani, kulambu, rice mixes, pastes, kebabs, gravies and Indo-Chinese. 1 kg pouches for home, 5 kg packs for restaurants."
+        }
+        image={fam ? sauceSlug(FLAVOURS.find((f) => f.id === CAT_DISH[family])!) : "home"}
+        schema={[
+          fam ? crumbs(["Our sauces", "/products"], [catLabel, familyPath(family)]) : crumbs(["Our sauces", "/products"]),
+          sauceList(FLAVOURS.filter((f) => !family || f.cat === family), fam ? fam.seo : "All Aaroor Granmaas sauces"),
+        ]}
       />
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <SectionHeading
-            title="Our Products"
-            subtitle="A curated collection of authentic Indian cooking sauces for every palate."
-          />
 
-          {/* Category Tabs */}
-          <div className="flex flex-wrap justify-center gap-3 mb-12">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setActive(cat.id)}
-                className={`text-sm font-medium px-5 py-2 rounded-full border transition-all ${
-                  active === cat.id
-                    ? "bg-primary text-primary-foreground border-primary"
-                    : "border-gold/40 text-muted-foreground hover:border-gold hover:text-primary"
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
+      <div className="max-w-[1320px] mx-auto px-5 md:px-10">
+        {/* Header */}
+        {fam && <Crumbs trail={[["Our sauces", "/products"]]} here={catLabel} />}
+        <div className="pb-10 mb-8 grid lg:grid-cols-[1.15fr_1fr] gap-8 items-center">
+          <div>
+            <p className="lab-eyebrow mb-3">{fam ? `${filtered.length} of our ${FLAVOURS.length} sauces` : `All ${FLAVOURS.length} of our sauces`}</p>
+            <h1 className="font-display text-[54px] sm:text-7xl md:text-8xl tracking-[-0.03em] leading-[0.94]">
+              {fam ? fam.title : "What's for"}{" "}
+              <em className="italic" style={{ color: "var(--flav)" }}>{fam ? fam.accent : "dinner?"}</em>
+            </h1>
+            <p className="mt-5 max-w-xl text-[17px] text-[#553f35] leading-relaxed">
+              {fam ? (
+                fam.intro
+              ) : (
+                <>
+                  Every sauce starts with whole spices, slowly roasted and blended with cold-pressed oil. Choose a{" "}
+                  <span className="font-medium text-[#24120d]">1 kg pouch</span> for home and shops, or a{" "}
+                  <span className="font-medium text-[#24120d]">5 kg pack</span> for busy kitchens.
+                </>
+              )}
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link to="/contact" className="lab-pill dark big">
+                Ask for a bulk price <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link to="/#showcase" className="lab-pill big">
+                <Presentation className="w-4 h-4" /> Watch our story
+              </Link>
+            </div>
+          </div>
+          <img {...dish(activeCat === "all" ? "kadai" : CAT_DISH[activeCat])} key={activeCat} alt="" className="dish turn hidden sm:block w-full max-w-[430px] mx-auto" />
+        </div>
+
+        {/* Filter & Search Bar */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+          <div className="flex flex-wrap gap-1.5" role="navigation" aria-label="Families of sauce">
+            <Link
+              to="/products"
+              preventScrollReset
+              aria-current={!family ? "page" : undefined}
+              className={`px-3.5 py-2 rounded-full text-xs font-medium border transition-colors ${
+                activeCat === "all"
+                  ? "bg-[#24120d] text-white border-[#24120d]"
+                  : "bg-white text-[#553f35] border-[#ecdfc9] hover:border-[#24120d]"
+              }`}
+            >
+              All {FLAVOURS.length}
+            </Link>
+            {CATS.map(([key, label]) => {
+              const count = FLAVOURS.filter((f) => f.cat === key).length;
+              return (
+                <Link
+                  key={key}
+                  to={familyPath(key)}
+                  aria-current={activeCat === key ? "page" : undefined}
+                  className={`px-3.5 py-2 rounded-full text-xs font-medium border transition-colors ${
+                    activeCat === key
+                      ? "bg-[#24120d] text-white border-[#24120d]"
+                      : "bg-white text-[#553f35] border-[#ecdfc9] hover:border-[#24120d]"
+                  }`}
+                >
+                  {label} <span className="opacity-60 ml-1">{count}</span>
+                </Link>
+              );
+            })}
           </div>
 
-          {/* Product Grid */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {filtered.map((product, i) => (
-              <motion.div
-                key={product.name}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: i * 0.05 }}
-                className="bg-card rounded-xl overflow-hidden shadow-premium hover:scale-[1.02] transition-transform border border-gold/10"
-              >
-                {productImages[product.name] ? (
-                  <img
-                    src={productImages[product.name]}
-                    alt={`${product.name} — Aaroor Granmaas premium Indian cooking sauce`}
-                    loading="lazy"
-                    className="w-full aspect-square object-cover"
-                  />
-                ) : (
-                  <ImagePlaceholder label="Product Image" aspectRatio="aspect-square" />
-                )}
-                <div className="p-5">
-                  <div className="flex items-start justify-between gap-2 mb-2">
-                    <h3 className="font-display text-lg font-semibold text-primary">{product.name}</h3>
-                    <span className={`text-xs px-2 py-0.5 rounded-full text-primary-foreground shrink-0 ${product.tagColor}`}>
-                      {product.tag}
-                    </span>
-                  </div>
-                  <p className="text-sm text-muted-foreground mb-4">{product.desc}</p>
-                  <button className="w-full text-sm font-semibold py-2.5 rounded-lg border border-gold text-gold hover:bg-gold hover:text-charcoal transition-colors">
-                    Request Bulk Price
-                  </button>
-                </div>
-              </motion.div>
-            ))}
+          <div className="relative w-full md:w-72">
+            <Search className="w-4 h-4 text-[#7f6a5c] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search for a sauce"
+              className="w-full pl-10 pr-4 py-2 rounded-full border border-[#ecdfc9] bg-[#faf1e1]/60 text-sm focus:outline-none focus:border-[#24120d] focus:bg-white transition-colors"
+            />
           </div>
         </div>
-      </section>
+
+        {/* Grid */}
+        {filtered.length === 0 ? (
+          <div className="rounded-2xl border border-[#ecdfc9] bg-[#faf1e1] p-12 text-center">
+            <p className="font-display text-3xl text-[#24120d]">Nothing by that name yet</p>
+            <p className="text-sm text-[#7f6a5c] mt-2">
+              Try another word, or have a look at all of them.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                navigate("/products");
+              }}
+              className="lab-pill mt-6"
+            >
+              Show all sauces
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            {filtered.map((f) => <SauceCard key={f.id} flavour={f} />)}
+          </div>
+        )}
+      </div>
+
     </div>
   );
 };

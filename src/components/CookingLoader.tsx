@@ -1,81 +1,49 @@
-import { useEffect, useState } from "react";
-import logo from "@/assets/granmaas-logo.png";
+import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import LogoLoader from "@/components/LogoLoader";
 
-const CookingLoader = () => {
-  const [visible, setVisible] = useState(true);
-  const [fadeOut, setFadeOut] = useState(false);
+interface CookingLoaderProps {
+  show?: boolean;
+}
+
+const CookingLoader = ({ show }: CookingLoaderProps) => {
+  const location = useLocation();
+  const [visible, setVisible] = useState(false);
+  const last = useRef(location.pathname);
 
   useEffect(() => {
-    const images = Array.from(document.querySelectorAll("img"));
-    let loaded = 0;
-    const total = images.length;
-
-    const checkDone = () => {
-      loaded++;
-      if (loaded >= total) {
-        setTimeout(() => {
-          setFadeOut(true);
-          setTimeout(() => setVisible(false), 500);
-        }, 800);
-      }
-    };
-
-    if (total === 0) {
-      setTimeout(() => {
-        setFadeOut(true);
-        setTimeout(() => setVisible(false), 500);
-      }, 1200);
+    if (typeof show === "boolean") {
+      setVisible(show);
       return;
     }
-
-    images.forEach((img) => {
-      if (img.complete) {
-        checkDone();
-      } else {
-        img.addEventListener("load", checkDone);
-        img.addEventListener("error", checkDone);
-      }
-    });
-
-    // Fallback max wait
-    const fallback = setTimeout(() => {
-      setFadeOut(true);
-      setTimeout(() => setVisible(false), 500);
-    }, 5000);
-
-    return () => clearTimeout(fallback);
-  }, []);
-
-  if (!visible) return null;
+    // Homepage uses its own WebGL #loader
+    if (location.pathname === "/") {
+      last.current = "/";
+      setVisible(false);
+      return;
+    }
+    // The first page is already there when it opens, so only moves between pages show the logo.
+    if (last.current === location.pathname) return;
+    last.current = location.pathname;
+    setVisible(true);
+    const t = window.setTimeout(() => setVisible(false), 650);
+    return () => window.clearTimeout(t);
+  }, [location.pathname, show]);
 
   return (
-    <div
-      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-background transition-opacity duration-500 ${
-        fadeOut ? "opacity-0" : "opacity-100"
-      }`}
-    >
-      <div className="spinner-container">
-        <div className="spinner">
-          <div className="bubble bubble--1" />
-          <div className="bubble bubble--2" />
-          <div className="bubble bubble--4" />
-          <div className="bubble bubble--3" />
-          <div className="bubble bubble--5" />
-          <div className="bubble bubble--6" />
-          <div className="aliment aliment--1" />
-          <div className="aliment aliment--2" />
-          <div className="aliment aliment--3" />
-          <div className="stove">
-            <div className="stove--handle" />
-            <div className="stove--base" />
-          </div>
-        </div>
-      </div>
-      <div className="mt-12 flex flex-col items-center gap-3">
-        <img src={logo} alt="Granmaas" className="h-20 w-auto" />
-        <p className="text-xs text-muted-foreground tracking-widest uppercase">Preparing your experience...</p>
-      </div>
-    </div>
+    <AnimatePresence>
+      {visible && (
+        <motion.div
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.45, ease: "easeOut" }}
+          className="fixed inset-0 z-50"
+        >
+          <LogoLoader quick />
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };
 

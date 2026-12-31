@@ -1,16 +1,26 @@
-import { ImageIcon } from "lucide-react";
+import { Camera } from "lucide-react";
 
 interface ImagePlaceholderProps {
   label?: string;
   className?: string;
-  aspectRatio?: string;
+  aspect?: string;
 }
 
-const ImagePlaceholder = ({ label = "Image Placeholder", className = "", aspectRatio = "aspect-video" }: ImagePlaceholderProps) => (
-  <div className={`${aspectRatio} bg-cream-dark border border-gold/20 rounded-lg flex flex-col items-center justify-center gap-2 ${className}`}>
-    <ImageIcon size={32} className="text-gold/50" />
-    <span className="text-xs text-muted-foreground font-medium">{label}</span>
-  </div>
-);
+const ImagePlaceholder = ({
+  label = "Kitchen Visual",
+  className = "",
+  aspect = "aspect-square",
+}: ImagePlaceholderProps) => {
+  return (
+    <div
+      className={`${aspect} rounded-2xl border border-dashed border-[#ecdfc9] bg-[#faf1e1] flex flex-col items-center justify-center p-6 text-center ${className}`}
+    >
+      <Camera className="w-6 h-6 text-[#7f6a5c] mb-2" />
+      <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#7f6a5c]">
+        {label}
+      </p>
+    </div>
+  );
+};
 
 export default ImagePlaceholder;

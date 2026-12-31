@@ -1,59 +1,90 @@
 import { motion } from "framer-motion";
-import certFssai from "@/assets/cert-fssai.png";
-import certSpicesBoard from "@/assets/cert-spices-board.png";
-import certDgft from "@/assets/cert-dgft.png";
-import certMsme from "@/assets/cert-msme.png";
-import certGst from "@/assets/cert-gst.png";
+import { CERTIFICATIONS } from "@/data/brand";
 
-const certifications = [
-  { name: "FSSAI", logo: certFssai },
-  { name: "Spices Board", logo: certSpicesBoard },
-  { name: "DGFT", logo: certDgft },
-  { name: "MSME", logo: certMsme },
-  { name: "GST", logo: certGst },
-];
-
-// Duplicate for seamless loop
-const allCerts = [...certifications, ...certifications, ...certifications];
+const marqueeItems = [...CERTIFICATIONS, ...CERTIFICATIONS, ...CERTIFICATIONS];
 
 interface CertificationMarqueeProps {
-  darkBg?: boolean;
+  variant?: "marquee" | "grid";
 }
 
-const CertificationMarquee = ({ darkBg = false }: CertificationMarqueeProps) => {
+const CertificationMarquee = ({ variant = "marquee" }: CertificationMarqueeProps) => {
+  if (variant === "grid") {
+    return (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {CERTIFICATIONS.map((cert) => (
+          <div
+            key={cert.id}
+            className="flex flex-col justify-between p-5 rounded-2xl border border-[#ecdfc9] bg-white hover:border-[#24120d]/30 transition-colors"
+          >
+            <div>
+              <div className="h-16 flex items-center justify-start mb-4">
+                <img
+                  src={cert.logo}
+                  alt={`${cert.name} Certification`}
+                  className="max-h-14 max-w-[120px] object-contain"
+                  loading="lazy"
+                />
+              </div>
+              <p className="text-[13px] text-[#7f6a5c]">
+                {cert.name}
+              </p>
+              <h4 className="font-display text-2xl text-[#24120d] mt-1 leading-tight">
+                {cert.fullName}
+              </h4>
+            </div>
+            <div className="mt-4 pt-3 border-t border-[#ecdfc9]">
+              {cert.regNumber && (
+                <p className="text-[13px] font-medium text-[#24120d]">
+                  {cert.regNumber}
+                </p>
+              )}
+              <p className="text-xs text-[#7f6a5c] mt-1 leading-relaxed">
+                {cert.scope}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
   return (
     <div className="overflow-hidden py-4">
       <motion.div
-        className="flex items-center gap-16 w-max"
-        animate={{ x: ["0%", "-33.33%"] }}
+        className="flex items-stretch gap-5 w-max"
+        animate={{ x: ["0%", "-33.333%"] }}
         transition={{
           x: {
-            duration: 20,
+            duration: 24,
             repeat: Infinity,
             ease: "linear",
           },
         }}
       >
-        {allCerts.map((cert, i) => (
+        {marqueeItems.map((cert, i) => (
           <div
-            key={`${cert.name}-${i}`}
-            className={`flex flex-col items-center gap-3 px-8 py-5 rounded-xl border ${
-              darkBg
-                ? "border-gold/30 bg-primary-foreground/10"
-                : "border-gold/20 bg-card"
-            } min-w-[160px]`}
+            key={`${cert.id}-${i}`}
+            className="flex items-center gap-4 px-5 py-4 rounded-2xl border border-[#ecdfc9] bg-[#faf1e1]/70 min-w-[260px]"
           >
-            <div className="w-20 h-20 flex items-center justify-center">
+            <div className="w-14 h-14 rounded-xl bg-white border border-[#ecdfc9] flex items-center justify-center p-2 shrink-0">
               <img
                 src={cert.logo}
                 alt={`${cert.name} Certification`}
-                className={`max-w-full max-h-full object-contain ${darkBg ? "brightness-0 invert" : ""}`}
+                className="max-w-full max-h-full object-contain"
                 loading="lazy"
               />
             </div>
-            <span className={`font-display text-sm font-bold ${darkBg ? "text-gold" : "text-primary"}`}>
-              {cert.name}
-            </span>
+            <div className="min-w-0">
+              <span className="text-[13px] text-[#7f6a5c] block">
+                {cert.name}
+              </span>
+              <span className="font-display text-xl text-[#24120d] block leading-tight mt-0.5 truncate">
+                {cert.regNumber || cert.fullName}
+              </span>
+              <span className="text-[11.5px] text-[#7f6a5c] block mt-0.5 truncate">
+                {cert.scope}
+              </span>
+            </div>
           </div>
         ))}
       </motion.div>
