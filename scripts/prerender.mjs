@@ -25,7 +25,7 @@ const write = (file, text) => {
 };
 
 const done = pages.map(({ path: url }) => [url, build(url)]);
-for (const [url, page] of done) write(`${OUT}${url === "/" ? "/index" : url}.html`, page);
+for (const [url, page] of done) write(`${OUT}${url === "/" ? "" : url}/index.html`, page);
 write(`${OUT}/404.html`, build("/404"));
 
 const xml = (s) => s.replace(/&/g, "&amp;");
