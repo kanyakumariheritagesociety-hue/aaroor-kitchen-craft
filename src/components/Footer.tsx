@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Mail, MapPin, Phone, ShieldCheck, Globe } from "lucide-react";
 import { CATS } from "@/data/products";
 import { familyPath } from "@/data/sauces";
+import Steps from "@/components/Steps";
 import { BRAND, CERTIFICATIONS, NAV_ROUTES } from "@/data/brand";
 
 const Footer = () => {
@@ -23,9 +24,7 @@ const Footer = () => {
                 <b className="font-sans font-semibold text-[13px] tracking-[0.34em] text-[#fbf1da] block leading-none">
                   AAROOR GRANMAAS
                 </b>
-                <span className="text-[13px] text-[#d3ad72] block mt-1">
-                  {BRAND.tagline}
-                </span>
+                <Steps className="on-dark" />
               </div>
             </Link>
 

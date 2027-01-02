@@ -8,6 +8,7 @@ import SiteMenu from "@/components/SiteMenu";
 import CertificationMarquee from "@/components/CertificationMarquee";
 import { BRAND } from "@/data/brand";
 import { FLAVOURS, CATS, dish, CAT_DISH } from "@/data/products";
+import Steps from "@/components/Steps";
 import { FAQS, familyPath } from "@/data/sauces";
 import { faqPage } from "@/data/schema";
 
@@ -70,8 +71,10 @@ const Index = () => {
               <div className="top relative">
                 <div className="brand">
                   <img id="logo" src={BRAND.logo} alt="Aaroor Granmaas" width={30} height={30} />
-                  <b>AAROOR GRANMAAS</b>
-                  <span>{BRAND.tagline}</span>
+                  <div>
+                    <b>AAROOR GRANMAAS</b>
+                    <Steps />
+                  </div>
                 </div>
 
                 <nav className="ticks pe" id="ticks" aria-label="Scenes" />
@@ -373,7 +376,7 @@ const Index = () => {
               </p>
             </section>
             <section id="s-gravy">
-              <h2 className="sr">Cut it and pour it</h2>
+              <h2 className="sr">Cut it. Pour it. Sorted.</h2>
               <p className="sr">
                 The paste pours straight from the pouch into the pan.
               </p>

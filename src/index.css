@@ -264,8 +264,20 @@ body.showcase-tall #lab-track-wrap { background: #2a0a0c; min-height: 100vh; }
 }
 
 @container (max-aspect-ratio: 1/1) {
-  #bigtype.top .bt { padding-top: 9cqh; }
+  #bigtype.top .bt { padding-top: 10.5cqh; }
   #bigtype.top .bt .l { font-size: 10.5cqw; }
+}
+
+/* Cut it. Pour it. Sorted. : one line on wide screens, a neat stack on phones */
+#bigtype .bt.k-gravy { flex-direction: row; justify-content: center; align-items: flex-start; gap: 2.4cqw; padding-top: 12cqh; }
+#bigtype .bt.k-gravy .l { --mark: 0; font-style: italic; color: var(--flav); position: relative; isolation: isolate; font-size: clamp(40px, 7.4cqw, 136px); padding: 0 .1em .08em; }
+#bigtype .bt.k-gravy .l::before {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: .1em; height: .3em;
+  background: #f3bd55; border-radius: .2em .07em .24em .05em; transform: scaleX(var(--mark)) rotate(-.7deg); transform-origin: 0 50%;
+}
+@container (max-aspect-ratio: 1/1) {
+  #bigtype .bt.k-gravy { flex-direction: column; justify-content: flex-start; align-items: center; gap: .6cqh; padding-top: 10cqh; }
+  #bigtype .bt.k-gravy .l { font-size: min(13.5cqw, 7.4cqh); }
 }
 
 .bt.k-specs {
@@ -1406,7 +1418,6 @@ body.showcase #track {
 
 @media (max-width: 760px) {
   .ticks { display: none; }
-  #hud .brand span { display: none; }
   #hud .bottom { flex-direction: column; align-items: stretch; gap: 12px; }
   .dock { justify-content: flex-start; max-width: none; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
   .dock::-webkit-scrollbar { display: none; }
@@ -1634,3 +1645,12 @@ body.showcase #track {
 .faq summary::after { content: "+"; color: #a4551c; font-size: 28px; line-height: .9; transition: transform .3s; }
 .faq[open] summary::after { transform: rotate(45deg); }
 .faq p { max-width: 62ch; padding-bottom: 24px; font-size: 16.5px; line-height: 1.65; color: var(--ink-2); }
+
+/* The three steps beside the logo */
+.steps, #hud .brand .steps { display: flex; gap: 5px; margin-top: 5px; font-family: var(--f-display); font-size: 15.5px; line-height: 1; letter-spacing: 0; color: #24120d; white-space: nowrap; }
+.steps em { font-style: normal; padding: 0 2px 1px; background: linear-gradient(#f3bd55, #f3bd55) 0 92% / 100% 38% no-repeat; border-radius: 2px; }
+@media (min-width: 761px) { .steps, #hud .brand .steps { font-size: 19px; gap: 7px; } }
+.steps.on-dark { margin-top: 8px; font-size: 20px; color: #fbf1da; }
+.steps.on-dark em { background-image: linear-gradient(#a8501f, #a8501f); }
+#bigtype:has(.bt.k-gravy.on) { z-index: 3; }
+@media (max-width: 359px) { header .steps { font-size: 14px; gap: 3px; } header b { font-size: 11px !important; letter-spacing: .06em !important; } }

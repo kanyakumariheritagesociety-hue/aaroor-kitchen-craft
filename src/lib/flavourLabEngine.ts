@@ -2824,6 +2824,7 @@ float snoise(vec3 v){return .5*sin(v.x*2.1+1.3*sin(v.z*1.7+v.y))+.3*sin(v.z*2.9-
     if (el === btCurrent) return;
     if (btCurrent) {
       const old = btCurrent;
+      if (old.classList.contains("k-gravy")) gsap.to(old.querySelectorAll(".l"), { "--mark": 0, duration: 0.4, ease: "power2.in", overwrite: true });
       gsap.to(old.querySelectorAll(".c"), {
         yPercent: -40,
         opacity: 0,
@@ -2838,7 +2839,15 @@ float snoise(vec3 v){return .5*sin(v.x*2.1+1.3*sin(v.z*1.7+v.y))+.3*sin(v.z*2.9-
     }
     btCurrent = el;
     if (el) el.classList.add("on");
-    if (el)
+    // "Cut it. Pour it. Sorted." lands one step at a time, each with its marker stroke.
+    if (el?.classList.contains("k-gravy")) {
+      const quick = reduced ? 0 : 1;
+      el.querySelectorAll(".l").forEach((l, j) => {
+        const at = quick * (0.25 + j * 0.5);
+        gsap.fromTo(l.querySelectorAll(".c"), { yPercent: 105, opacity: 0 }, { yPercent: 0, opacity: 1, duration: quick * 0.9 + 0.01, ease: "expo.out", stagger: quick * 0.02, delay: at, overwrite: true });
+        gsap.fromTo(l, { "--mark": 0 }, { "--mark": 1, duration: quick * 0.6 + 0.01, ease: "power3.out", delay: at + quick * 0.25, overwrite: true });
+      });
+    } else if (el)
       gsap.fromTo(el.querySelectorAll(".c"), { yPercent: 105, opacity: 0 }, { yPercent: 0, opacity: 1, duration: reduced ? 0.01 : 1.5, ease: "expo.out", stagger: reduced ? 0 : 0.014, delay: 0.25, overwrite: true });
   }
 

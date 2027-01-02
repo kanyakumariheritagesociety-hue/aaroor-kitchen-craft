@@ -196,7 +196,7 @@ export const SCENES = [
   { key: "hero", name: "Welcome", lines: ["Tradition.", "Perfected."], cap: "Ready-to-cook sauces from Mrs Anjammal's kitchen in Aaroor, Tamil Nadu. Drag the pouch to turn it, or hold it to make it yours.", hint: [] },
   { key: "rotate", name: "Every side", lines: ["Every side", "has a recipe."], cap: "The name is on the front, the recipe is on the back. Give it a spin.", hint: [] },
   { key: "explode", name: "The flavour", lines: ["All the flavour.", "Already in."], cap: "Slowly roasted, freshly ground and blended into one rich paste. The hard work is done for you.", hint: [] },
-  { key: "gravy", name: "Pour", lines: ["Cut it.", "Pour it."], cap: "No grinding, no marinating. Just cut the corner and pour it straight into the pan.", hint: [] },
+  { key: "gravy", name: "Pour", lines: ["Cut it.", "Pour it.", "Sorted."], cap: "No grinding, no marinating. Just cut the corner and pour it straight into the pan.", hint: [] },
   { key: "cook", name: "Cook", lines: ["Let it", "bubble."], cap: "Turn up the flame and give it a slow stir. Soon it is thick, glossy and ready.", hint: [] },
   { key: "dish", name: "Serve", lines: ["Now,", "the best part."], alt: ["Dinner is ready,", "in 30 minutes."], altB: ["Dum biryani,", "in 30 minutes."], altR: ["Flavoured rice,", "in minutes."], cap: "Pull the cloth away and see what you made.", capAlt: "Tap the bowl for a fresh garnish. Call everyone to the table.", hint: [] },
   { key: "specs", name: "Our promise", lines: ["Made with", "care."], cap: "For family dinners, busy restaurants and stores around the world.", hint: [] },

@@ -2,6 +2,7 @@ import { useCallback, useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, Presentation } from "lucide-react";
 import SiteMenu from "@/components/SiteMenu";
+import Steps from "@/components/Steps";
 import { BRAND, NAV_ROUTES } from "@/data/brand";
 
 const Navbar = () => {
@@ -35,11 +36,11 @@ const Navbar = () => {
       <div className="max-w-[1400px] mx-auto px-5 md:px-8 h-16 flex items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-2.5 whitespace-nowrap">
           <img src={BRAND.logo} alt={BRAND.name} className="w-[30px] h-[30px] object-contain" />
-          <b className="font-sans font-semibold text-[13px] tracking-[0.12em] sm:tracking-[0.3em] text-[#24120d]">
-            AAROOR GRANMAAS
-          </b>
-          <span className="hidden 2xl:inline font-mono text-[11px] text-[#7f6a5c] tracking-[0.04em]">
-            / {BRAND.tagline}
+          <span className="block">
+            <b className="block leading-none font-sans font-semibold text-[13px] tracking-[0.12em] sm:tracking-[0.3em] text-[#24120d]">
+              AAROOR GRANMAAS
+            </b>
+            <Steps />
           </span>
         </Link>
 

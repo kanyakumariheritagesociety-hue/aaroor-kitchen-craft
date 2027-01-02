@@ -44,7 +44,7 @@ export const SLIDES: Slide[] = [
   {
     id: "pour",
     scene: 3,
-    title: "Cut it. Pour it.",
+    title: "Cut it. Pour it. Sorted.",
     say: "And then, it is your turn. Just cut the corner, and pour. Look at that! No grinding, no marinating, no long list of things to buy.",
   },
   {

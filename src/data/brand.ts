@@ -18,6 +18,8 @@ export const BRAND = {
   name: "Aaroor Granmaas",
   shortName: "Granmaas",
   tagline: "Tradition. Perfected.",
+  /** The three steps, always shown together. */
+  steps: ["Cut it.", "Pour it.", "Sorted."],
   legalEntity: "The Culinarian Hospitality",
   legalEntityUpper: "THE CULINARIAN HOSPITALITY",
   establishedYear: 2015,
